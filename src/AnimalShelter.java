@@ -1,3 +1,5 @@
+import shelter.IdGenerator;
+
 // ===== Lesson 0: warm-up (your original code) =====
 //
 // This file is your playground. Try small things here at any time.
@@ -19,11 +21,13 @@
 public class AnimalShelter {
     public static void main(String[] args) {
 
-        String exclaim = "Silvia!";
-        System.out.println(exclaim);
-
         String sound = Animal.animalSound("dog");    // (0a)
         System.out.println(sound);
+
+        IdGenerator g1 = IdGenerator.getInstance();
+        System.out.println(g1.nextId());
+        System.out.println(g1.nextId());
+
 
     }
 

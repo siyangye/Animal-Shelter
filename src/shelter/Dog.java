@@ -7,22 +7,17 @@ package shelter;
 public class Dog extends Animal implements Trainable {
 
     public Dog(String name, int age) {
-        super(name, age);
+        super(name, age); //explain - what does super mean here?
     }
 
-    // TODO(you) 1a: implement sound(). A dog says "woof".
-    //   Copy the pattern from Cat.java: @Override, public, return type String.
     @Override
     public String sound() {
-        throw new UnsupportedOperationException("TODO 1a: Dog.sound()");
+        return "oof";
     }
 
-    // TODO(you) 1b: implement doTrick() from the Trainable interface.
-    //   Return the dog's name + " rolls over".   Example: "Buddy rolls over"
-    //   Hint: the field `name` is PRIVATE in Animal, so you cannot write `name` here.
-    //         Which public method of Animal gives you the name?
+    // TODO(you) 1b: 实现 Trainable interface 里的 doTrick() 方法。
     @Override
     public String doTrick() {
-        throw new UnsupportedOperationException("TODO 1b: Dog.doTrick()");
+        return Dog.getname() + " rolls over"; //is this the right way to get name?
     }
 }

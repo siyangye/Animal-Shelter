@@ -17,9 +17,10 @@ public class GuardDog extends Dog implements Pet, Guardian {
         super(name, age);
     }
 
-    // TODO(you) 1c: return BOTH greetings, Pet first:   "wags tail, then barks at strangers"
-    //   Call each interface's version with:   Pet.super.greet()   and   Guardian.super.greet()
-    //   Join them with  + ", then " +
+    // TODO(you) 1c: 两个接口的 greet() 结果都要返回，Pet 的在前面：
+    //     "wags tail, then barks at strangers"
+    //   调用某个接口自己的 default 方法，语法是：  Pet.super.greet()   和   Guardian.super.greet()
+    //   中间用  + ", then " +  连接起来。   约 1 行
     @Override
     public String greet() {
         throw new UnsupportedOperationException("TODO 1c: GuardDog.greet()");

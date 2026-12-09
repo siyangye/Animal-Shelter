@@ -75,7 +75,7 @@ public class Shelter {
      * Which one returns null when the queue is empty?   ~1 line
      */
     public String nextAdopter() {
-        return waitlist.peek();
+        return waitlist.poll();
     }
 
     /**
@@ -92,20 +92,12 @@ public class Shelter {
      *   ~6 lines
      */
     public Map<String, Integer> countBySpecies() {
-        //new hashmap: string: species name + value: count.
-        //loop through : animalsByName - find animal species, if not in species hashmap, then add new entry.
-        Map<String, Integer> animalsBySpecies = new HashMap<>();
-
-        for (int i= 0, i < animals.size(), i++){
-            currAnimal = animals[i];
-            if (currAnimals.species() not in animalsBySpecies){
-                animalsBySpecies.put(currAnimals.species(), 1);
-            } else {
-                // update hashmap number by 1
-            }
+        Map<String, Integer> counts = new HashMap<>();
+        for (Animal a : animals) {
+            String key = a.species();
+            counts.put(key, counts.getOrDefault(key, 0) + 1);
         }
-
-        return animalsBySpecies;
+        return counts;
     }
 
     /**
@@ -116,15 +108,11 @@ public class Shelter {
      * You do not need to check for duplicates yourself: a Set ignores an element
      * that it already has.   ~5 lines
      */
-    public Set<String> speciesSet() {
-        Set<String> speciesSet = new HashSet<>();
-        for (int i=0, i < animals.size(), i ++){
-            String currSpecies = animals.get(i).species();
-            if (currSpecies not in species){
-                speciesSet.add(currSpecies);
-            }
-
+    public Set<String> species() {
+        Set<String> result = new HashSet<>();
+        for (Animal a : animals) {
+            result.add(a.species());
         }
-        return speciesSet;
+        return result;
     }
 }

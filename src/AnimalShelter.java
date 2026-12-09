@@ -25,8 +25,14 @@ public class AnimalShelter {
         System.out.println(sound);
 
         IdGenerator g1 = IdGenerator.getInstance();
-        System.out.println(g1.nextId());
-        System.out.println(g1.nextId());
+        IdGenerator g2 = IdGenerator.getInstance();
+        System.out.println(g1 == g2);          // true: the same object
+
+        System.out.println(g1.nextId());       // 1
+        System.out.println(g2.nextId());       // 2: g2 is the same object, so it shares count
+        System.out.println(g1.nextId());       // 3
+
+        // IdGenerator g3 = new IdGenerator(); // compile error: IdGenerator() has private access
 
 
     }

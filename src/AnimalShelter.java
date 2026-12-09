@@ -1,0 +1,27 @@
+// ===== Lesson 0: warm-up (your original code) =====
+//
+// This file is your playground. Try small things here at any time.
+// The real lessons are in the "lessons" package: lessons/Lesson01_Oop.java, ...
+//
+// TODO(you) 0a: AnimalSound is a STATIC method. A static method belongs to the class,
+//   not to one object. So you do not need `new Animal()`.
+//   Change the 2 lines marked (0a) to ONE line that calls the method on the class:
+//       String sound = Animal.animalSound("dog");
+//   (Do 0b in Animal.java first, or use the old name AnimalSound.)
+//
+// TODO(you) 0c: IntelliJ shows unused code in GRAY.
+//   - The import of java.util.Locale is never used -> delete it.
+//   - The variable `exclaim` is made but never used -> print it with System.out.println.
+//
+// When done, run this file. Expected output:
+//   Silvia!
+//   dog oof
+public class AnimalShelter {
+    public static void main(String[] args) {
+
+        String sound = Animal.animalSound("dog");    // (0a)
+        System.out.println(sound);
+
+    }
+
+}

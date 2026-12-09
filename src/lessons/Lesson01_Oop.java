@@ -87,6 +87,10 @@ public class Lesson01_Oop {
      * This is POLYMORPHISM.
      */
     static List<String> collectSounds(List<Animal> animals) {
-        throw new UnsupportedOperationException("TODO 1d: collectSounds()");
+        List<String> sounds = new ArrayList<>();
+        for (Animal a : animals) {
+            sounds.add(a.sound());
+        }
+        return sounds;
     }
 }

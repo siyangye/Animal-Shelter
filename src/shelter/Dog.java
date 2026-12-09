@@ -7,17 +7,17 @@ package shelter;
 public class Dog extends Animal implements Trainable {
 
     public Dog(String name, int age) {
-        super(name, age); //explain - what does super mean here?
+        super(name, age); // construct from the parent class.
     }
 
     @Override
     public String sound() {
-        return "oof";
+        return "woof";
     }
 
     // TODO(you) 1b: 实现 Trainable interface 里的 doTrick() 方法。
     @Override
     public String doTrick() {
-        return Dog.getname() + " rolls over"; //is this the right way to get name?
+        return this.getName() + " rolls over";
     }
 }

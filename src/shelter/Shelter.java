@@ -120,15 +120,11 @@ public class Shelter {
 
     // ===================== Lesson 3 =====================
 
-    /**
-     * TODO(you) 3c: 把一个人加进 adopters 这个 Set。
-     * 如果是新的人，返回 true；如果已经有一个【相等】的人登记过了，返回 false。
-     *
-     * 提示：Set.add() 本身就会返回一个 boolean，意思正好就是这个。   约 1 行
-     * 这个方法能正确工作，前提是 Adopter 的 equals() 和 hashCode() 写对了（3a、3b）。
-     */
+    /** 依赖 Adopter 的 equals() + hashCode()（3a、3b）。 */
     public boolean registerAdopter(Adopter adopter) {
-        throw new UnsupportedOperationException("TODO 3c: registerAdopter()");
+        // TODO 3c: 加进 adopters；新的人返回 true，已存在返回 false（1 行）
+        // 提示：Set.add() 本身就返回这个 boolean
+        return adopters.add(adopter);
     }
 
     /** EXAMPLE */
@@ -136,29 +132,21 @@ public class Shelter {
         return adopters.size();
     }
 
-    /**
-     * TODO(you) 3d: 删除所有年龄【大于】maxAge 的动物（age > maxAge）。
-     * List 和 Map 里【都要】删除。返回一共删除了几只。
-     *
-     * 面试题："fail-fast 和 fail-safe 迭代器 (iterator) 有什么区别？"
-     *
-     * 这里【不能】用 for-each 循环加 animals.remove(a)：
-     *   ArrayList 的 iterator 是 FAIL-FAST 的。它在循环过程中发现 List 被改动了，
-     *   就会抛出 ConcurrentModificationException。（Lesson03 里有演示。）
-     *
-     * 要用 Iterator，并且通过【iterator 自己】来删除：
-     *   Iterator<Animal> it = animals.iterator();
-     *   while (it.hasNext()) {
-     *       Animal a = it.next();
-     *       if ( ... a 的年龄太大 ... ) {
-     *           it.remove();                       // 安全：iterator 自己知道这次改动
-     *           ... 也从 Map 里删除 a（key 是它的名字）...
-     *           ... 计数 +1 ...
-     *       }
-     *   }
-     *   约 12 行
-     */
+    /** fail-fast：for-each 循环里调用 animals.remove() 会抛出 ConcurrentModificationException。 */
     public int removeOlderThan(int maxAge) {
-        throw new UnsupportedOperationException("TODO 3d: removeOlderThan()");
+        // TODO 3d: 删除 age > maxAge 的动物，List 和 Map 都要删，返回删除的数量（约 12 行）
+        // Iterator<Animal> it = animals.iterator();
+        // while (it.hasNext()) { Animal a = it.next(); if (...) { it.remove(); animalsByName.remove(...); count++; } }
+        int count = 0;
+        Iterator<Animal> it = animals.iterator();
+        while (it.hasNext()) {
+            Animal a = it.next();
+            if (a.getAge() > maxAge) {
+                it.remove();                        // remove through the Iterator, not animals.remove()
+                animalsByName.remove(a.getName());
+                count++;
+            }
+        }
+        return count;
     }
 }

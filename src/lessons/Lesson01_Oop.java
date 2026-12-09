@@ -76,15 +76,6 @@ public class Lesson01_Oop {
 
     /**
      * TODO(you) 1d: return a list with the sound of each animal, in the same order.
-     *
-     * Steps:
-     *   1. Make an empty list:          List<String> sounds = new ArrayList<>();
-     *   2. Loop with a for-each:        for (Animal a : animals) { ... }
-     *   3. Inside the loop, add a.sound() to the list.
-     *   4. After the loop, return the list.
-     *
-     * Notice: `a` has the type Animal, but a.sound() runs the Cat or Dog version.
-     * This is POLYMORPHISM.
      */
     static List<String> collectSounds(List<Animal> animals) {
         List<String> sounds = new ArrayList<>();

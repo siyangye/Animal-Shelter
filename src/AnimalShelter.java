@@ -19,6 +19,9 @@
 public class AnimalShelter {
     public static void main(String[] args) {
 
+        String exclaim = "Silvia!";
+        System.out.println(exclaim);
+
         String sound = Animal.animalSound("dog");    // (0a)
         System.out.println(sound);
 

@@ -2,6 +2,6 @@
 //
 public class Animal {
     public static String animalSound (String s) {
-        return s + " oof!";
+        return s + " oof";
     }
 }

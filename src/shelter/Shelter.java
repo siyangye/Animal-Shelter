@@ -164,15 +164,21 @@ public class Shelter {
     // ===================== Lesson 6: exceptions =====================
 
     /** CHECKED exception: `throws` in the signature tells every caller "you must handle this". */
-    public void tryAdmit(Animal animal) throws ShelterFullException {
-        // TODO 6b: 如果 count() >= capacity，抛出 ShelterFullException，message 是 "Shelter is full (capacity 2)"（数字用 capacity）
-        // 否则调用 admit(animal)。语法：throw new ShelterFullException("..." + capacity + "...");（约 4 行）
-        throw new UnsupportedOperationException("TODO 6b: tryAdmit()");
-    }
 
     /** UNCHECKED exception: no `throws` needed in the signature. Compare with findByName(), which returns null. */
     public Animal getByName(String name) {
-        // TODO 6c: 用 animalsByName.get(name) 找动物；找不到（null）就 throw new AnimalNotFoundException(name)，找到就返回（约 5 行）
-        throw new UnsupportedOperationException("TODO 6c: getByName()");
+        Animal animal = animalsByName.get(name);
+        if (animal == null) {
+            throw new AnimalNotFoundException(name);       // unchecked: no `throws` needed above
+        }
+        return animal;
+    }
+
+    // ===================== Lesson 7: functional interfaces =====================
+
+    /** Returns the animals for which filter.test(animal) is true, in arrival order. */
+    public List<Animal> filter(AnimalFilter filter) {
+        // TODO 7a: 新建 List，for-each 遍历 animals，filter.test(a) 为 true 就 add，最后 return（约 6 行，照着 names() 写）
+        throw new UnsupportedOperationException("TODO 7a: filter()");
     }
 }

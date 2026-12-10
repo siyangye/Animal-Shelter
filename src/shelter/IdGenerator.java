@@ -2,7 +2,7 @@ package shelter;
 
 public class IdGenerator {
 
-    // eager initialization:
+    // ===== 版本 1：eager initialization（class 加载时创建；JVM 保证线程安全）=====
 //    private static final IdGenerator INSTANCE = new IdGenerator();
 //
 //    private int count = 0;
@@ -12,20 +12,34 @@ public class IdGenerator {
 //    public static IdGenerator getInstance(){
 //        return INSTANCE;
 //    }
+
+    // ===== 版本 2：lazy + synchronized 方法（线程安全，但每次调用都要排队拿锁）=====
+//    private static IdGenerator instance;
 //
-//    public int nextId(){
-//        return ++count;
+//    public static synchronized IdGenerator getInstance(){
+//        if (instance == null){
+//            instance = new IdGenerator();
+//        }
+//        return instance;
 //    }
 
-    // lazy initialization:
-    private static IdGenerator instance; // static member belong to a class, not an object.
+    // ===== 版本 3：double-checked locking（线程安全，而且创建以后不再拿锁）=====
+
+    // volatile：禁止指令重排序，并保证一个线程写入的值，其他线程马上能看到。
+    // 没有 volatile 的话，另一个线程可能拿到一个"已经赋值、但还没初始化完"的对象。
+    private static volatile IdGenerator instance;
+
     private int count = 0;
+
     private IdGenerator(){}
 
-    // synchronized：同一时间只允许一个线程进入这个方法，其他线程排队等待。
-    public static synchronized IdGenerator getInstance(){
-        if (instance == null){
-            instance = new IdGenerator();
+    public static IdGenerator getInstance(){
+        if (instance == null) {                      // 第 1 次检查：已经创建过 -> 直接 return，不拿锁（快）
+            synchronized (IdGenerator.class) {       // 只有还没创建时，才加锁
+                if (instance == null) {              // 第 2 次检查：可能有别的线程刚刚在我等锁时创建了
+                    instance = new IdGenerator();
+                }
+            }
         }
         return instance;
     }

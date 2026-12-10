@@ -1,4 +1,7 @@
+import shelter.Cat;
+import shelter.Dog;
 import shelter.IdGenerator;
+import shelter.Shelter;
 import vaccinated.SerializableDemo;
 import vaccinated.VaccinationDemo;
 
@@ -33,10 +36,18 @@ public class AnimalShelter {
 
         // IdGenerator g3 = new IdGenerator(); // compile error: IdGenerator() has private access
 
-        System.out.println("--- marker interface ---");
+        //--- marker interface ---
         VaccinationDemo.run();     // our own marker: Vaccinated
         SerializableDemo.run();    // the JDK marker: Serializable
 
+        //--- functional interface: Predicate ---
+        Shelter shelter = new Shelter();
+        shelter.admit(new Cat("Kitty", 2));
+        shelter.admit(new Dog("Buddy", 3));
+        shelter.admit(new Cat("Luna", 1));
+
+        System.out.println("number of cats in the shelter: "+ shelter.countWhere(a -> a instanceof Cat));             // 2
+        System.out.println("number of Animals under age of 3: "+ shelter.countWhere(a -> a.getAge() < 3));               // 2
 
     }
 }

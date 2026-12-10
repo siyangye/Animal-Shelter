@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import java.util.function.Predicate;
 
 /**
  * The shelter keeps its animals in collections. (Lesson 2)
@@ -172,5 +173,16 @@ public class Shelter {
             throw new AnimalNotFoundException(name);       // unchecked: no `throws` needed above
         }
         return animal;
+    }
+
+    /** Counts the animals that match the condition. The CALLER decides the condition (a lambda). */
+    public int countWhere(Predicate<Animal> condition) {
+        int n = 0;
+        for (Animal a : animals) {          // Shelter does the loop
+            if (condition.test(a)) {        // the caller's lambda decides
+                n++;
+            }
+        }
+        return n;
     }
 }

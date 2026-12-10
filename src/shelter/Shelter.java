@@ -173,12 +173,4 @@ public class Shelter {
         }
         return animal;
     }
-
-    // ===================== Lesson 7: functional interfaces =====================
-
-    /** Returns the animals for which filter.test(animal) is true, in arrival order. */
-    public List<Animal> filter(AnimalFilter filter) {
-        // TODO 7a: 新建 List，for-each 遍历 animals，filter.test(a) 为 true 就 add，最后 return（约 6 行，照着 names() 写）
-        throw new UnsupportedOperationException("TODO 7a: filter()");
-    }
 }

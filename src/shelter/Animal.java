@@ -1,5 +1,7 @@
 package shelter;
 
+import java.io.Serializable;
+
 /**
  * An animal in the shelter. (Lesson 1)
  *
@@ -14,7 +16,10 @@ package shelter;
  *  - POLYMORPHISM:  describe() calls sound(). The JVM runs the Cat or Dog
  *                   version, depending on the real object.
  */
-public abstract class Animal {
+public abstract class Animal implements Serializable {   // marker interface: "this can be serialized"
+
+    // Version number of the serialized form. Change it when the fields change in an incompatible way.
+    private static final long serialVersionUID = 1L;
 
     private final String name;   // final: the name never changes after the constructor
     private int age;             // not final: haveBirthday() changes it

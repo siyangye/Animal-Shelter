@@ -1,4 +1,6 @@
 import shelter.IdGenerator;
+import vaccinated.SerializableDemo;
+import vaccinated.VaccinationDemo;
 
 // ===== Lesson 0: warm-up (your original code) =====
 //
@@ -21,9 +23,6 @@ import shelter.IdGenerator;
 public class AnimalShelter {
     public static void main(String[] args) {
 
-        String sound = Animal.animalSound("dog");    // (0a)
-        System.out.println(sound);
-
         IdGenerator g1 = IdGenerator.getInstance();
         IdGenerator g2 = IdGenerator.getInstance();
         System.out.println(g1 == g2);          // true: the same object
@@ -34,7 +33,10 @@ public class AnimalShelter {
 
         // IdGenerator g3 = new IdGenerator(); // compile error: IdGenerator() has private access
 
+        System.out.println("--- marker interface ---");
+        VaccinationDemo.run();     // our own marker: Vaccinated
+        SerializableDemo.run();    // the JDK marker: Serializable
+
 
     }
-
 }

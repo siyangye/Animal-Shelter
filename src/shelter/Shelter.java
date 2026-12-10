@@ -30,6 +30,17 @@ public class Shelter {
     private final Map<String, Animal> animalsByName = new HashMap<>();
     private final Queue<String> waitlist = new ArrayDeque<>();
     private final Set<Adopter> adopters = new HashSet<>();     // Lesson 3: needs Adopter.equals() + hashCode()
+    private final int capacity;                                // Lesson 6: max number of animals
+
+    /** EXAMPLE: no capacity given -> use 100. this(...) calls the OTHER constructor below. */
+    public Shelter() {
+        this(100);
+    }
+
+    /** EXAMPLE: constructor overloading: same name, different parameters. */
+    public Shelter(int capacity) {
+        this.capacity = capacity;
+    }
 
     /** EXAMPLE: a new animal arrives. We put it in the List AND in the Map. */
     public void admit(Animal animal) {
@@ -148,5 +159,20 @@ public class Shelter {
             }
         }
         return count;
+    }
+
+    // ===================== Lesson 6: exceptions =====================
+
+    /** CHECKED exception: `throws` in the signature tells every caller "you must handle this". */
+    public void tryAdmit(Animal animal) throws ShelterFullException {
+        // TODO 6b: 如果 count() >= capacity，抛出 ShelterFullException，message 是 "Shelter is full (capacity 2)"（数字用 capacity）
+        // 否则调用 admit(animal)。语法：throw new ShelterFullException("..." + capacity + "...");（约 4 行）
+        throw new UnsupportedOperationException("TODO 6b: tryAdmit()");
+    }
+
+    /** UNCHECKED exception: no `throws` needed in the signature. Compare with findByName(), which returns null. */
+    public Animal getByName(String name) {
+        // TODO 6c: 用 animalsByName.get(name) 找动物；找不到（null）就 throw new AnimalNotFoundException(name)，找到就返回（约 5 行）
+        throw new UnsupportedOperationException("TODO 6c: getByName()");
     }
 }

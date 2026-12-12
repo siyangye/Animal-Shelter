@@ -16,16 +16,18 @@ import java.io.Serializable;
  *  - POLYMORPHISM:  describe() calls sound(). The JVM runs the Cat or Dog
  *                   version, depending on the real object.
  */
-public abstract class Animal implements Serializable {   // marker interface: "this can be serialized"
+public abstract class Animal implements Serializable, Comparable<Animal> {   // marker interface: "this can be serialized"
 
     // Version number of the serialized form. Change it when the fields change in an incompatible way.
     private static final long serialVersionUID = 1L;
 
+    private final int id;        // final: given once by IdGenerator, never changes
     private final String name;   // final: the name never changes after the constructor
     private int age;             // not final: haveBirthday() changes it
 
     /** protected: only subclasses (and classes in this package) can call it. */
     protected Animal(String name, int age) {
+        this.id = IdGenerator.getInstance().nextId();   // the singleton: every new animal gets the next number
         this.name = name;
         this.age = age;
     }
@@ -53,5 +55,14 @@ public abstract class Animal implements Serializable {   // marker interface: "t
 
     public int getAge() {
         return age;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    @Override //override method from Comparable interface:
+    public int compareTo(Animal other) {
+        return Integer.compare(this.id, other.id);   // natural order: by id, small -> large (id is final and unique)
     }
 }

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import java.util.Comparator;
 import java.util.function.Predicate;
 
 /**
@@ -184,5 +185,27 @@ public class Shelter {
             }
         }
         return n;
+    }
+
+    /** Comparable: sort by the animals' OWN natural order (Animal.compareTo -> by id). */
+    public List<String> sortedNames() {
+        List<Animal> copy = new ArrayList<>(animals);
+        copy.sort(null);                               // null = no Comparator -> sort() calls a.compareTo(b)
+        return namesOf(copy);
+    }
+
+    /** Comparator: the CALLER decides the order (a lambda), like countWhere() with Predicate. */
+    public List<String> sortedNamesBy(Comparator<Animal> order) {
+        List<Animal> copy = new ArrayList<>(animals);
+        copy.sort(order);                              // sort() calls order.compare(a, b) many times
+        return namesOf(copy);
+    }
+
+    private static List<String> namesOf(List<Animal> list) {
+        List<String> result = new ArrayList<>();
+        for (Animal a : list) {
+            result.add(a.getName());
+        }
+        return result;
     }
 }

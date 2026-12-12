@@ -1,29 +1,24 @@
+import shelter.Animal;
 import shelter.Cat;
 import shelter.Dog;
 import shelter.IdGenerator;
 import shelter.Shelter;
 import vaccinated.SerializableDemo;
 import vaccinated.VaccinationDemo;
+import comparison.ComparableDemo;
+
+import java.util.Comparator;
 
 // ===== Lesson 0: warm-up (your original code) =====
 //
 // This file is your playground. Try small things here at any time.
 // The real lessons are in the "lessons" package: lessons/Lesson01_Oop.java, ...
 //
-// TODO(you) 0a: AnimalSound is a STATIC method. A static method belongs to the class,
-//   not to one object. So you do not need `new Animal()`.
-//   Change the 2 lines marked (0a) to ONE line that calls the method on the class:
-//       String sound = Animal.animalSound("dog");
-//   (Do 0b in Animal.java first, or use the old name AnimalSound.)
-//
-// TODO(you) 0c: IntelliJ shows unused code in GRAY.
-//   - The import of java.util.Locale is never used -> delete it.
-//   - The variable `exclaim` is made but never used -> print it with System.out.println.
 //
 // When done, run this file. Expected output:
 //   Silvia!
 //   dog oof
-public class AnimalShelter {
+public class AnimalShelterApplication {
     public static void main(String[] args) {
 
         IdGenerator g1 = IdGenerator.getInstance();
@@ -41,13 +36,31 @@ public class AnimalShelter {
         SerializableDemo.run();    // the JDK marker: Serializable
 
         //--- functional interface: Predicate ---
+        // Create Luna FIRST (smallest id), then admit in another order: Kitty, Buddy, Luna.
+        Animal luna  = new Cat("Luna", 1);
+        Animal kitty = new Cat("Kitty", 2);
+        Animal buddy = new Dog("Buddy", 3);
+
         Shelter shelter = new Shelter();
-        shelter.admit(new Cat("Kitty", 2));
-        shelter.admit(new Dog("Buddy", 3));
-        shelter.admit(new Cat("Luna", 1));
+        shelter.admit(kitty);
+        shelter.admit(buddy);
+        shelter.admit(luna);
 
         System.out.println("number of cats in the shelter: "+ shelter.countWhere(a -> a instanceof Cat));             // 2
         System.out.println("number of Animals under age of 3: "+ shelter.countWhere(a -> a.getAge() < 3));               // 2
+
+        //--- Comparable: the animal's own natural order (by id) ---
+        ComparableDemo.run();                                                      // compare TWO animals
+        System.out.println("ids: Luna=" + luna.getId() + ", Kitty=" + kitty.getId() + ", Buddy=" + buddy.getId());
+        System.out.println("natural order (id): " + shelter.sortedNames());        // [Luna, Kitty, Buddy]
+
+
+        //--- Comparator: the caller decides the order (here: by age, & by name ) ---
+        Comparator<Animal> byAge = (a, b) -> Integer.compare(a.getAge(), b.getAge());
+        System.out.println("by age: " + shelter.sortedNamesBy(byAge));            // [Luna, Kitty, Buddy]
+
+        Comparator<Animal> byName = (a, b) -> a.getName().compareTo(b.getName());   // String.compareTo: A -> Z
+        System.out.println("by name: " + shelter.sortedNamesBy(byName));          // [Buddy, Kitty, Luna]
 
     }
 }

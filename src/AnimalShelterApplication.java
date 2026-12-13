@@ -10,6 +10,7 @@ import concurrency.CompletableFutureDemo;
 import concurrency.DeadlockDemo;
 import concurrency.RaceConditionDemo;
 import concurrency.ThreadPoolDemo;
+import optional.OptionalDemo;
 
 import java.util.Comparator;
 
@@ -75,5 +76,9 @@ public class AnimalShelterApplication {
 //        DeadlockDemo.run();
         System.out.println("--- CompletableFuture ---");
         CompletableFutureDemo.run();
+
+        //--- Optional ---
+        System.out.println("--- Optional ---");
+        OptionalDemo.run(shelter);
     }
 }

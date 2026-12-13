@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Queue;
 import java.util.Set;
 import java.util.Comparator;
@@ -174,6 +175,11 @@ public class Shelter {
             throw new AnimalNotFoundException(name);       // unchecked: no `throws` needed above
         }
         return animal;
+    }
+
+    /** OPTIONAL: the return type itself says "there may be no animal". Compare with findByName() and getByName(). */
+    public Optional<Animal> findAnimal(String name) {
+        return Optional.ofNullable(animalsByName.get(name));   // null -> Optional.empty(); not null -> Optional.of(animal)
     }
 
     /** Counts the animals that match the condition. The CALLER decides the condition (a lambda). */

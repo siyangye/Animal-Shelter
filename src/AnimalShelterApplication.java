@@ -6,6 +6,9 @@ import shelter.Shelter;
 import vaccinated.SerializableDemo;
 import vaccinated.VaccinationDemo;
 import comparison.ComparableDemo;
+import concurrency.DeadlockDemo;
+import concurrency.RaceConditionDemo;
+import concurrency.ThreadPoolDemo;
 
 import java.util.Comparator;
 
@@ -19,7 +22,7 @@ import java.util.Comparator;
 //   Silvia!
 //   dog oof
 public class AnimalShelterApplication {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {   // the concurrency demos throw checked exceptions
 
         IdGenerator g1 = IdGenerator.getInstance();
         IdGenerator g2 = IdGenerator.getInstance();
@@ -62,5 +65,12 @@ public class AnimalShelterApplication {
         Comparator<Animal> byName = (a, b) -> a.getName().compareTo(b.getName());   // String.compareTo: A -> Z
         System.out.println("by name: " + shelter.sortedNamesBy(byName));          // [Buddy, Kitty, Luna]
 
+        //--- multi-threading ---
+        System.out.println("--- thread pool ---");
+        ThreadPoolDemo.run();
+        System.out.println("--- race condition ---");
+        RaceConditionDemo.run();
+        System.out.println("--- deadlock ---");
+        DeadlockDemo.run();
     }
 }

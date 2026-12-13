@@ -43,10 +43,10 @@ javac -encoding UTF-8 -d out $(find src -name '*.java') && java -cp out AnimalSh
 ### 2. 并发集合
 - [ ] **ConcurrentHashMap vs SynchronizedMap**：多线程同时写入；比较 `null` key、遍历时修改、锁的粒度
 
-### 3. CompletableFuture
-- [ ] 模拟两个慢操作（`Thread.sleep`），对比串行执行和 `thenCombine` 并行执行的耗时
-- [ ] `supplyAsync`、`thenApply`、`thenCompose`、`exceptionally`、`join`
-- [ ] 传入自己的 `ExecutorService`
+### 3. CompletableFuture → `src/concurrency/CompletableFutureDemo.java`
+- [x] 模拟两个慢操作（`Thread.sleep`），对比串行执行（约 400 ms）和 `thenCombine` 并行执行（约 200 ms）的耗时
+- [x] `supplyAsync`、`thenApply`、`thenCompose`、`exceptionally`、`join`
+- [x] 传入自己的 `ExecutorService`
 
 ### 4. 小型 Java 题目（每个 10–20 行，可以穿插着做）
 - [ ] **Null 与 Optional**：`of` / `ofNullable` / `empty`、`orElse` vs `orElseGet`、`orElseThrow`（例如 `Shelter.findByName` 返回 `Optional<Animal>`）

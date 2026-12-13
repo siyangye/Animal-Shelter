@@ -6,6 +6,7 @@ import shelter.Shelter;
 import vaccinated.SerializableDemo;
 import vaccinated.VaccinationDemo;
 import comparison.ComparableDemo;
+import concurrency.CompletableFutureDemo;
 import concurrency.DeadlockDemo;
 import concurrency.RaceConditionDemo;
 import concurrency.ThreadPoolDemo;
@@ -66,11 +67,13 @@ public class AnimalShelterApplication {
         System.out.println("by name: " + shelter.sortedNamesBy(byName));          // [Buddy, Kitty, Luna]
 
         //--- multi-threading ---
-        System.out.println("--- thread pool ---");
-        ThreadPoolDemo.run();
-        System.out.println("--- race condition ---");
-        RaceConditionDemo.run();
-        System.out.println("--- deadlock ---");
-        DeadlockDemo.run();
+//        System.out.println("--- thread pool ---");
+//        ThreadPoolDemo.run();
+//        System.out.println("--- race condition ---");
+//        RaceConditionDemo.run();
+//        System.out.println("--- deadlock ---");
+//        DeadlockDemo.run();
+        System.out.println("--- CompletableFuture ---");
+        CompletableFutureDemo.run();
     }
 }

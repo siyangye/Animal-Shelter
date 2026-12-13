@@ -36,7 +36,7 @@ javac -encoding UTF-8 -d out $(find src -name '*.java') && java -cp out AnimalSh
 - [x] **Race condition**：多个线程同时修改一个共享计数器，重现结果出错 → `RaceConditionDemo`
 - [x] 修复 race condition：`synchronized`（monitor lock）和 `AtomicInteger`（CAS）→ `RaceConditionDemo`
 - [x] **Deadlock**：两个线程按相反顺序获取两把锁，故意制造一次死锁；再按相同顺序获取锁来修复 → `DeadlockDemo`
-- [ ] `IdGenerator.nextId()` 的 `++count` 不是线程安全的（DCL 只保证 `getInstance()` 安全），可以用 `AtomicInteger` 修复
+- [x] `IdGenerator.nextId()` 的 `++count` 不是线程安全的（DCL 只保证 `getInstance()` 安全）→ 已改用 `AtomicInteger`
 - [ ] `volatile` 与 happens-before（可以复用 `IdGenerator` 的 DCL 来讲）
 - [ ] Thread vs Process：概念题，在 chat 里讲清楚即可，不一定要写代码
 

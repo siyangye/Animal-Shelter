@@ -1,5 +1,7 @@
 package shelter;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class IdGenerator {
 
     // ===== 版本 1：eager initialization（class 加载时创建；JVM 保证线程安全）=====
@@ -29,7 +31,9 @@ public class IdGenerator {
     // 没有 volatile 的话，另一个线程可能拿到一个"已经赋值、但还没初始化完"的对象。
     private static volatile IdGenerator instance;
 
-    private int count = 0;
+    // AtomicInteger：nextId() 会被多个线程同时调用。int 的 ++count 是 3 步（读 -> 加 1 -> 写），
+    // 会丢失更新、产生重复的 id；incrementAndGet() 用 CAS 把这 3 步变成一个原子操作。
+    private final AtomicInteger count = new AtomicInteger(0);
 
     private IdGenerator(){}
 
@@ -45,7 +49,7 @@ public class IdGenerator {
     }
 
     public int nextId(){
-        return ++count;
+        return count.incrementAndGet();   // 原子操作，读写必须同步。避免了两个线程同时读到count并同时进行修改，得到同一个ID的情况。
     }
 
 }

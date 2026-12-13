@@ -50,7 +50,7 @@ javac -encoding UTF-8 -d out $(find src -name '*.java') && java -cp out AnimalSh
 
 ### 4. 小型 Java 题目（每个 10–20 行，可以穿插着做）
 - [x] **Null 与 Optional**：`of` / `ofNullable` / `empty`、`orElse` vs `orElseGet`、`orElseThrow` → `Shelter.findAnimal()` 返回 `Optional<Animal>`，`src/optional/OptionalDemo.java`
-- [ ] **try-with-resources**：写一个实现 `AutoCloseable` 的资源类，观察 `close()` 的调用顺序和 suppressed exception
+- [x] **try-with-resources**：写一个实现 `AutoCloseable` 的资源类，观察 `close()` 的调用顺序和 suppressed exception → `src/resources/`
 - [ ] **Immutable class + deep copy**：例如一个不可变的 `AdoptionRecord`；对比 shallow copy 和 deep copy
 - [ ] **String Pool**：字面量 vs `new String()`、`==` vs `equals()`、`intern()`
 

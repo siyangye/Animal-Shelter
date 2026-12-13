@@ -11,6 +11,7 @@ import concurrency.DeadlockDemo;
 import concurrency.RaceConditionDemo;
 import concurrency.ThreadPoolDemo;
 import optional.OptionalDemo;
+import resources.TryWithResourcesDemo;
 
 import java.util.Comparator;
 
@@ -80,5 +81,9 @@ public class AnimalShelterApplication {
         //--- Optional ---
         System.out.println("--- Optional ---");
         OptionalDemo.run(shelter);
+
+        //--- try-with-resources ---
+        System.out.println("--- try-with-resources ---");
+        TryWithResourcesDemo.run();
     }
 }

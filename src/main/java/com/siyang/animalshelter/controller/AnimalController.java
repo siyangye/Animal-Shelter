@@ -4,9 +4,8 @@ import com.siyang.animalshelter.dto.AnimalResponse;
 import com.siyang.animalshelter.dto.CreateAnimalRequest;
 import com.siyang.animalshelter.dto.UpdateAnimalRequest;
 import com.siyang.animalshelter.service.AnimalService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -36,9 +35,10 @@ public class AnimalController {
     }
 
     // TODO(you) 1a: POST /api/animals，成功返回 201 Created。  加注解 + 1 行代码
-    public AnimalResponse create(CreateAnimalRequest request) {
-
-        throw new UnsupportedOperationException("TODO 1a");
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public AnimalResponse create(@RequestBody CreateAnimalRequest request) {
+        return animalService.create(request);
     }
 
     // TODO(you) 1b: GET /api/animals/{id}，成功返回 200。

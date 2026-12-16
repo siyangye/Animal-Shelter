@@ -39,8 +39,23 @@ public class AnimalService {
      *   2. animalRepository.save(animal) 会返回保存后的 entity（这时才有 id）
      *   3. 用 AnimalResponse.from(...) 转成 DTO
      */
-    public AnimalResponse create(CreateAnimalRequest request) {
-        throw new UnsupportedOperationException("TODO 1a");
+    public AnimalResponse create( CreateAnimalRequest request) {
+        String species = request.species();
+        Animal animal;
+        if (species.equals("Cat")){
+            animal = new Cat(request.name(), request.age());
+        }
+        else if (species.equals("Dog")){
+            animal = new Dog(request.name(), request.age());
+        }
+        else if (species.equals("GuardDog")){
+            animal = new GuardDog(request.name(), request.age());
+        }
+        else{
+            throw new IllegalArgumentException("Unknown species");
+        }
+        Animal saved = animalRepository.save(animal);
+        return AnimalResponse.from(saved);
     }
 
     /**

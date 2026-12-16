@@ -30,13 +30,15 @@ public class ShelterController {
         return shelterService.findAll();
     }
 
-    // TODO(you) 2c: PUT /api/shelters/{shelterId}/animals/{animalId}，成功返回 200。（这次有两个 @PathVariable）
-    public AnimalResponse addAnimal(Long shelterId, Long animalId) {
-        throw new UnsupportedOperationException("TODO 2c");
+    // PUT /api/shelters/{shelterId}/animals/{animalId}，成功返回 200。（这次有两个 @PathVariable）
+    @PutMapping("/{shelterId}/animals/{animalId}")
+    public AnimalResponse addAnimal(@PathVariable Long shelterId, @PathVariable Long animalId) {
+        return shelterService.addAnimal(shelterId, animalId);
     }
 
-    // TODO(you) 2d: GET /api/shelters/{shelterId}/animals，成功返回 200。
-    public List<AnimalResponse> findAnimals(Long shelterId) {
-        throw new UnsupportedOperationException("TODO 2d");
+    // GET /api/shelters/{shelterId}/animals，成功返回 200。
+    @GetMapping("/{shelterId}/animals")
+    public List<AnimalResponse> findAnimals(@PathVariable Long shelterId) {
+        return shelterService.findAnimals(shelterId);
     }
 }

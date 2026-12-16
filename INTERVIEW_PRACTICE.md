@@ -85,7 +85,7 @@ src/test/java/      测试
   - `POST / GET / PUT / DELETE /api/animals`
   - `POST / GET /api/shelters`
   - 请求里的 `species` 字段决定创建 `Cat`、`Dog` 还是 `GuardDog`（polymorphism）
-- [ ] **JPA entity 关系**：`Shelter` 1:N `Animal`（`@OneToMany` / `@ManyToOne` / `@JoinColumn`、`CascadeType`）
+- [x] **JPA entity 关系**：`Shelter` 1:N `Animal`（`@OneToMany` / `@ManyToOne` / `@JoinColumn`、`CascadeType`）
 - [ ] **Many-to-many**：`Animal` N:M `Vaccine`（`@ManyToMany`、`@JoinTable`、中间表、两个外键）
 - [ ] **N+1 问题**：打开 SQL 日志，列出所有 animal 和它的疫苗，先看到 N+1，再用 `JOIN FETCH` 修复
 - [ ] **FetchType.LAZY vs EAGER**：重现一次 `LazyInitializationException`

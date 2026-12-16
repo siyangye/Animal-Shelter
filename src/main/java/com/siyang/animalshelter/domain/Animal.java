@@ -9,9 +9,7 @@ import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
 
-/**
- * The Spring Boot version of your Animal class. Compare it with javabasics/shelter/Animal.java.
- */
+/** The JPA entity for an animal. */
 @Entity                                                  // this class is mapped to a database table
 @Table(name = "animals")                                 // the name of the table
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)    // Cat, Dog, GuardDog share this ONE table

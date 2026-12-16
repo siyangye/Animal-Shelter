@@ -42,17 +42,22 @@ public class AnimalController {
     }
 
     // TODO(you) 1b: GET /api/animals/{id}，成功返回 200。
-    public AnimalResponse findById(Long id) {
-        throw new UnsupportedOperationException("TODO 1b");
+    @GetMapping("/{id}")
+    // get method无需制定 response status, by default return 200.
+    public AnimalResponse findById(@PathVariable Long id) {
+        return animalService.findById(id);
     }
 
     // TODO(you) 1c: PUT /api/animals/{id}，成功返回 200。
-    public AnimalResponse update(Long id, UpdateAnimalRequest request) {
-        throw new UnsupportedOperationException("TODO 1c");
+    @PutMapping("/{id}")
+    public AnimalResponse update(@PathVariable Long id, @RequestBody UpdateAnimalRequest request) {
+        return animalService.update(id, request);
     }
 
     // TODO(you) 1d: DELETE /api/animals/{id}，成功返回 204 No Content。
-    public void delete(Long id) {
-        throw new UnsupportedOperationException("TODO 1d");
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        animalService.delete(id); //no return -void
     }
 }

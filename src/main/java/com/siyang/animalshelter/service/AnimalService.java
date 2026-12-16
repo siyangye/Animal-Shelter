@@ -63,7 +63,9 @@ public class AnimalService {
      *   提示：findById() 返回 Optional<Animal>，你已经学过 orElseThrow。
      */
     public AnimalResponse findById(Long id) {
-        throw new UnsupportedOperationException("TODO 1b");
+        Animal animal = animalRepository.findById(id)
+                .orElseThrow(() -> new AnimalNotFoundException(id)); // orElseThrow takes a Supplier and returns the Animal (or throws if empty)
+        return AnimalResponse.from(animal);
     }
 
     /**
@@ -71,7 +73,11 @@ public class AnimalService {
      *   查出来（没有 -> AnimalNotFoundException）-> animal.update(...) -> save -> 转成 DTO
      */
     public AnimalResponse update(Long id, UpdateAnimalRequest request) {
-        throw new UnsupportedOperationException("TODO 1c");
+        Animal animal = animalRepository.findById(id)
+                .orElseThrow(() -> new AnimalNotFoundException(id));
+        animal.update(request.name(), request.age());
+        animalRepository.save(animal);//save in db
+        return AnimalResponse.from(animal);
     }
 
     /**
@@ -79,6 +85,11 @@ public class AnimalService {
      *   提示：existsById()、deleteById()
      */
     public void delete(Long id) {
-        throw new UnsupportedOperationException("TODO 1d");
+        boolean check = animalRepository.existsById(id);
+        if (check){
+            animalRepository.deleteById(id);
+        }else {
+            throw new AnimalNotFoundException(id);}
+
     }
 }

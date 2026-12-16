@@ -2,7 +2,7 @@
 
 这个项目原来只练纯 Java。现在把它改造成一个 **Spring Boot** 应用，在原有的 OOP 设计上继续开发。
 主要练 **Spring Core / API Design**（题库第 1 部分）、**Database**（第 3 部分），以及之后的 **Kafka / 分布式**（第 4 部分）。
-Java Fundamentals（第 2 部分）的进度和代码保留在本文件最后。
+Java Fundamentals（第 2 部分）的进度记录在本文件最后；对应的纯 Java 代码在 `main` 分支（这个分支只保留 Spring Boot 代码）。
 
 来源：`marked-Java FS Question Bank(2026-06).pdf` 中用绿色、粉色标记的题目（黄色标记的关键词也包含在对应题目里）。
 Spring 部分从 `photo-gallery` 项目的 `INTERVIEW_PRACTICE.md` 迁移过来，例子改成了动物收容所。
@@ -28,9 +28,9 @@ Spring Boot 版本是一个有分工的收容所：前台（Controller）接待�
 | `IdGenerator`（Singleton） | `@GeneratedValue` | 数据库生成 id。可以对比：GoF Singleton vs Spring singleton bean |
 | `AnimalNotFoundException` | 同一个类 → HTTP 404 | 阶段 ④ |
 | `countWhere(Predicate)`、`sortedNamesBy(Comparator)` | 查询参数 + `Sort` / Stream API | 例如 `GET /api/animals?species=Cat&sort=age` |
-| `Trainable`、`Pet`、`Guardian` | 保留为 interface | 多态和 Diamond Problem 不变 |
-| `Vaccinated`（marker interface） | 保留；另外加 `Vaccine` entity（阶段 ①） | 一个记录"类型的标签"，一个记录"打过哪些疫苗" |
-| `AnimalShelterApplication`（`main` 里跑 demo） | `@SpringBootApplication` 启动类 | 原来的 demo 移到 `javabasics` package，仍然可以单独运行 |
+| `Trainable`、`Pet`、`Guardian` | 保留为 interface（需要时从 `main` 分支搬到 `domain/`） | 多态和 Diamond Problem 不变 |
+| `Vaccinated`（marker interface） | 需要时从 `main` 分支搬到 `domain/`；另外加 `Vaccine` entity（阶段 ①） | 一个记录"类型的标签"，一个记录"打过哪些疫苗" |
+| `AnimalShelterApplication`（`main` 里跑 demo） | `@SpringBootApplication` 启动类 | 原来的 demo 只留在 `main` 分支，这个分支不再保留 |
 
 实体关系：
 
@@ -51,11 +51,10 @@ src/main/java/com/siyang/animalshelter/
 ├── controller/     REST API
 ├── service/        业务规则
 ├── repository/     Spring Data JPA
-├── domain/         JPA entity（旧的纯 Java 类在 javabasics/shelter/）
+├── domain/         JPA entity（Animal、Cat、Dog、GuardDog）
 ├── dto/            request / response
 ├── exception/      自定义异常 + global handler
-├── config/         配置类
-└── javabasics/     原来的纯 Java demo 和 lessons
+└── config/         配置类
 src/main/resources/ application.yml
 src/test/java/      测试
 ```
@@ -65,10 +64,10 @@ src/test/java/      测试
 ## 阶段 ⓪ 项目骨架 ✅
 - [x] 提交之前未提交的改动（`src/resources/` 的 try-with-resources）
 - [x] 改成 Maven 项目：`pom.xml`、Maven Wrapper、`src/main/java`（用 `git mv` 保留历史）
-- [x] 原来的 `resources` package 改名为 `javabasics.trywithresources`（避免和 `src/main/resources` 混淆）
+- [x] 旧的纯 Java demo 曾经放在 `javabasics` package；现在已从这个分支删除，只留在 `main` 分支
 - [x] 依赖：`spring-boot-starter-webmvc`、`starter-data-jpa`、`starter-validation`、H2、`spring-boot-h2console`、对应的 test starter
 - [x] 加一个 `GET /api/health`，确认可以启动
-- [x] 完成标准：`./mvnw test` 通过；`./mvnw spring-boot:run` 可以启动；原来的 Java demo 还能运行
+- [x] 完成标准：`./mvnw test` 通过；`./mvnw spring-boot:run` 可以启动
 
 **常用命令**
 
@@ -161,24 +160,16 @@ autoscaling、ALB / NLB、ECS / EKS、真实的高并发压测数据。题库里
 
 # Java Fundamentals（题库第 2 部分）
 
-下面表格里的路径是**改造前**的位置。改造后的对应关系（前缀 `src/main/java/com/siyang/animalshelter/`）：
+这些练习的纯 Java 代码**不在这个分支**，在 `main` 分支。下面表格里的路径（`src/shelter/`、`src/lessons/` 等）就是 `main` 分支上的路径。
 
-| 改造前 | 改造后 |
-|---|---|
-| `src/shelter/*`、`src/vaccinated/Vaccinated.java` | `javabasics/shelter/`（`domain/` 里是新的 JPA entity） |
-| `src/AnimalShelterApplication.java`（原来的 `main`） | `javabasics/JavaBasicsDemo.java` |
-| `src/lessons`、`concurrency`、`comparison`、`optional`、`util` | `javabasics/` 下同名 package |
-| `src/vaccinated/*Demo.java` | `javabasics/vaccinated/` |
-| `src/resources/` | `javabasics/trywithresources/` |
-
-## 运行原来的 Java demo
-
-- IntelliJ：运行 `javabasics/JavaBasicsDemo.java`，或 `javabasics/lessons/` 下的某个 Lesson
-- 命令行（先 `./mvnw compile`）：
+## 查看 / 运行原来的 Java demo
 
 ```bash
-java -cp target/classes com.siyang.animalshelter.javabasics.JavaBasicsDemo
+git switch main                 # 切到 main 分支；入口是 src/AnimalShelterApplication.java
+git show main:src/shelter/Shelter.java   # 或者不切分支，只看某个文件
 ```
+
+在 IntelliJ 里切到 `main` 后，运行 `src/AnimalShelterApplication.java`，或 `src/lessons/` 下的某个 Lesson。
 
 ## ✅ 已完成
 
@@ -186,7 +177,7 @@ java -cp target/classes com.siyang.animalshelter.javabasics.JavaBasicsDemo
 |---|---|
 | Singleton（eager / synchronized / DCL + volatile） | `src/shelter/IdGenerator.java`、`src/lessons/Lesson10_Singleton.java` |
 | Checked vs Unchecked Exceptions | `src/shelter/AnimalNotFoundException.java`、`Shelter.getByName()` |
-| Functional Interface + Lambda | `Shelter.countWhere(Predicate<Animal>)`，在 `JavaBasicsDemo.java` 中调用 |
+| Functional Interface + Lambda | `Shelter.countWhere(Predicate<Animal>)`，在 `src/AnimalShelterApplication.java` 中调用 |
 | Marker interface（自定义 + Serializable） | `src/vaccinated/` |
 | Comparator vs Comparable | `Animal.compareTo()`（按 id）、`src/comparison/ComparableDemo.java`、`Shelter.sortedNames()` / `sortedNamesBy(Comparator)` |
 | Interface vs Abstract class | `src/shelter/Animal.java`、`Pet.java`、`Trainable.java`、`src/lessons/Lesson01_Oop.java` |
@@ -195,7 +186,7 @@ java -cp target/classes com.siyang.animalshelter.javabasics.JavaBasicsDemo
 | Thread pool、Race condition、`synchronized` / `AtomicInteger`、Deadlock | `src/concurrency/` |
 | CompletableFuture（`thenCombine`、`thenCompose`、`exceptionally`、自定义 `ExecutorService`） | `src/concurrency/CompletableFutureDemo.java` |
 | Null 与 Optional | `Shelter.findAnimal()`、`src/optional/OptionalDemo.java` |
-| try-with-resources、suppressed exception | `src/resources/` |
+| try-with-resources、suppressed exception | `KennelDoor.java`、`TryWithResourcesDemo.java`（`main` 分支上没有；在提交 `c85726b` 的 `javabasics/trywithresources/` 里，用 `git show c85726b:<路径>` 查看） |
 
 ## ⬜ 待练习（可以穿插在 Spring 阶段里做）
 

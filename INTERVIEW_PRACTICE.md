@@ -80,8 +80,8 @@ src/test/java/      测试
 - 在 IntelliJ 里：以 Maven 项目重新 import（右键 `pom.xml` → Add as Maven Project），然后运行 `AnimalShelterApplication`
 
 ## 阶段 ① REST + JPA
-- [ ] **Connect Spring Boot to a database**：`application.yml`、`spring.datasource.url / username / password`、dialect、DataSource
-- [ ] **Build a REST API in Spring Boot (CRUD)**：Controller → Service → Repository、DTO
+- [x] **Connect Spring Boot to a database**：`application.yml`、`spring.datasource.url / username / password`、dialect、DataSource
+- [x] **Build a REST API in Spring Boot (CRUD)**：Controller → Service → Repository、DTO
   - `POST / GET / PUT / DELETE /api/animals`
   - `POST / GET /api/shelters`
   - 请求里的 `species` 字段决定创建 `Cat`、`Dog` 还是 `GuardDog`（polymorphism）

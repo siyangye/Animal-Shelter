@@ -1,11 +1,6 @@
 package com.siyang.animalshelter.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,11 +17,9 @@ public class Shelter {
     private String name;
     private int capacity;
 
-    // TODO(you) 2a: 把 @Transient（意思是"不要存这个字段"）换成正确的关系注解。
-    //   - 一个 shelter 有很多 animal，应该用哪个注解？
-    //   - 外键在 animals 表里，所以这一边不是 owner：用 mappedBy 指向 Animal 里的字段名
-    //   - 保存 shelter 时，希望里面新的 animal 也一起被保存：cascade = {CascadeType.PERSIST, CascadeType.MERGE}
-    @Transient
+    // mappedBy: Animal.shelter owns this relation (no extra column or table is made for this list).
+    // cascade: when we persist or merge a shelter, do the same to the animals in this list.
+    @OneToMany(mappedBy = "shelter", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Animal> animals = new ArrayList<>();
 
     /** JPA needs a constructor with no arguments. */

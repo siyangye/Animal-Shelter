@@ -1,14 +1,6 @@
 package com.siyang.animalshelter.domain;
 
-import jakarta.persistence.DiscriminatorColumn;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
-import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
+import jakarta.persistence.*;
 
 /** The JPA entity for an animal. */
 @Entity                                                  // this class is mapped to a database table
@@ -24,10 +16,9 @@ public abstract class Animal {
     private String name;   // not final: JPA creates an empty object first, then fills the fields
     private int age;
 
-    // TODO(you) 2a: 把 @Transient 换成正确的关系注解。
-    //   - 很多 animal 属于一个 shelter，应该用哪个注解？加上 fetch = FetchType.LAZY
-    //   - 这一边是 owner（外键在这张表里）：用 @JoinColumn 把外键列命名为 "shelter_id"
-    @Transient
+    // Many animals belong to one shelter. This is the owning side: the foreign key is in the animals table.
+    @ManyToOne(fetch = FetchType.LAZY)   // load the shelter only when someone uses it
+    @JoinColumn(name = "shelter_id")     // the name of the foreign key column
     private Shelter shelter;
 
     /** JPA needs a constructor with no arguments. */

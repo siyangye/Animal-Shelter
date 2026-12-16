@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * 阶段 ① 第一步的"判官"。这个文件不需要改（阶段 ⑤ 再学怎么写测试）。
  * 运行：./mvnw test -Dtest=AnimalApiTest
- * 全部变绿 = TODO 1a - 1d 完成。
+ * 全部变绿 = /api/animals 的 CRUD（创建 / 查询 / 修改 / 删除）都正常。
  */
 @SpringBootTest
 @AutoConfigureMockMvc

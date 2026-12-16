@@ -32,13 +32,7 @@ public class AnimalService {
                 .toList();
     }
 
-    /**
-     * TODO(you) 1a: 创建一只动物，保存到数据库，返回 AnimalResponse。  约 8 行
-     *   1. 根据 request.species() new 一个 Cat、Dog 或 GuardDog（提示：switch expression）
-     *      其他的值：throw new IllegalArgumentException(...)
-     *   2. animalRepository.save(animal) 会返回保存后的 entity（这时才有 id）
-     *   3. 用 AnimalResponse.from(...) 转成 DTO
-     */
+    /** Creates a Cat, Dog or GuardDog from request.species(), saves it, and returns it as a DTO. */
     public AnimalResponse create( CreateAnimalRequest request) {
         String species = request.species();
         Animal animal;
@@ -58,20 +52,14 @@ public class AnimalService {
         return AnimalResponse.from(saved);
     }
 
-    /**
-     * TODO(you) 1b: 按 id 查一只动物。没有的话 throw new AnimalNotFoundException(id)。  约 3 行
-     *   提示：findById() 返回 Optional<Animal>，你已经学过 orElseThrow。
-     */
+    /** Finds one animal by id. Throws AnimalNotFoundException (404) if there is none. */
     public AnimalResponse findById(Long id) {
         Animal animal = animalRepository.findById(id)
                 .orElseThrow(() -> new AnimalNotFoundException(id)); // orElseThrow takes a Supplier and returns the Animal (or throws if empty)
         return AnimalResponse.from(animal);
     }
 
-    /**
-     * TODO(you) 1c: 修改 name 和 age。  约 4 行
-     *   查出来（没有 -> AnimalNotFoundException）-> animal.update(...) -> save -> 转成 DTO
-     */
+    /** Changes the name and age of an animal. Throws AnimalNotFoundException (404) if there is none. */
     public AnimalResponse update(Long id, UpdateAnimalRequest request) {
         Animal animal = animalRepository.findById(id)
                 .orElseThrow(() -> new AnimalNotFoundException(id));
@@ -80,10 +68,7 @@ public class AnimalService {
         return AnimalResponse.from(animal);
     }
 
-    /**
-     * TODO(you) 1d: 删除一只动物。id 不存在的话 throw new AnimalNotFoundException(id)。  约 4 行
-     *   提示：existsById()、deleteById()
-     */
+    /** Deletes an animal by id. Throws AnimalNotFoundException (404) if there is none. */
     public void delete(Long id) {
         boolean check = animalRepository.existsById(id);
         if (check){

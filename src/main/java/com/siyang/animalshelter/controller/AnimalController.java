@@ -34,27 +34,27 @@ public class AnimalController {
         return animalService.findAll();
     }
 
-    // TODO(you) 1a: POST /api/animals，成功返回 201 Created。  加注解 + 1 行代码
+    /** POST /api/animals -> 201 Created */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AnimalResponse create(@RequestBody CreateAnimalRequest request) {
         return animalService.create(request);
     }
 
-    // TODO(you) 1b: GET /api/animals/{id}，成功返回 200。
+    /** GET /api/animals/{id} -> 200 OK, or 404 if the id does not exist */
     @GetMapping("/{id}")
     // get method无需制定 response status, by default return 200.
     public AnimalResponse findById(@PathVariable Long id) {
         return animalService.findById(id);
     }
 
-    // TODO(you) 1c: PUT /api/animals/{id}，成功返回 200。
+    /** PUT /api/animals/{id} -> 200 OK, or 404 if the id does not exist */
     @PutMapping("/{id}")
     public AnimalResponse update(@PathVariable Long id, @RequestBody UpdateAnimalRequest request) {
         return animalService.update(id, request);
     }
 
-    // TODO(you) 1d: DELETE /api/animals/{id}，成功返回 204 No Content。
+    /** DELETE /api/animals/{id} -> 204 No Content, or 404 if the id does not exist */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

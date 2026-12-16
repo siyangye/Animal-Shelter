@@ -62,13 +62,23 @@ src/test/java/      测试
 
 ---
 
-## 阶段 ⓪ 项目骨架
-- [ ] 提交现在未提交的改动（`src/resources/` 的 try-with-resources）
-- [ ] 改成 Maven 项目：`pom.xml`、Maven Wrapper、`src/main/java`（用 `git mv` 保留历史）
-- [ ] 原来的 `resources` package 改名（避免和 `src/main/resources` 混淆），例如 `javabasics.trywithresources`
-- [ ] 依赖：`spring-boot-starter-webmvc`、`starter-data-jpa`、`starter-validation`、H2、`spring-boot-h2console`、对应的 test starter
-- [ ] 加一个 `GET /api/health`，确认可以启动
-- [ ] 完成标准：`./mvnw test` 通过；`./mvnw spring-boot:run` 可以启动；原来的 Java demo 还能运行
+## 阶段 ⓪ 项目骨架 ✅
+- [x] 提交之前未提交的改动（`src/resources/` 的 try-with-resources）
+- [x] 改成 Maven 项目：`pom.xml`、Maven Wrapper、`src/main/java`（用 `git mv` 保留历史）
+- [x] 原来的 `resources` package 改名为 `javabasics.trywithresources`（避免和 `src/main/resources` 混淆）
+- [x] 依赖：`spring-boot-starter-webmvc`、`starter-data-jpa`、`starter-validation`、H2、`spring-boot-h2console`、对应的 test starter
+- [x] 加一个 `GET /api/health`，确认可以启动
+- [x] 完成标准：`./mvnw test` 通过；`./mvnw spring-boot:run` 可以启动；原来的 Java demo 还能运行
+
+**常用命令**
+
+```bash
+./mvnw test              # 运行所有测试
+./mvnw spring-boot:run   # 启动 app，地址 http://localhost:8080
+```
+
+- 数据库网页：http://localhost:8080/h2-console （JDBC URL 填 `jdbc:h2:mem:shelter`，用户名 `sa`，密码留空）
+- 在 IntelliJ 里：以 Maven 项目重新 import（右键 `pom.xml` → Add as Maven Project），然后运行 `AnimalShelterApplication`
 
 ## 阶段 ① REST + JPA
 - [ ] **Connect Spring Boot to a database**：`application.yml`、`spring.datasource.url / username / password`、dialect、DataSource
@@ -151,15 +161,23 @@ autoscaling、ALB / NLB、ECS / EKS、真实的高并发压测数据。题库里
 
 # Java Fundamentals（题库第 2 部分）
 
-下面的代码路径是改造前的位置；阶段 ⓪ 完成后更新。
+下面表格里的路径是**改造前**的位置。改造后的对应关系（前缀 `src/main/java/com/siyang/animalshelter/`）：
 
-## 运行方式（阶段 ⓪ 之前）
+| 改造前 | 改造后 |
+|---|---|
+| `src/shelter/*`、`src/vaccinated/Vaccinated.java` | `domain/` |
+| `src/AnimalShelterApplication.java`（原来的 `main`） | `javabasics/JavaBasicsDemo.java` |
+| `src/lessons`、`concurrency`、`comparison`、`optional`、`util` | `javabasics/` 下同名 package |
+| `src/vaccinated/*Demo.java` | `javabasics/vaccinated/` |
+| `src/resources/` | `javabasics/trywithresources/` |
 
-- IntelliJ：运行 `src/AnimalShelterApplication.java`，或 `src/lessons/` 下的某个 Lesson
-- 命令行：
+## 运行原来的 Java demo
+
+- IntelliJ：运行 `javabasics/JavaBasicsDemo.java`，或 `javabasics/lessons/` 下的某个 Lesson
+- 命令行（先 `./mvnw compile`）：
 
 ```bash
-javac -encoding UTF-8 -d out $(find src -name '*.java') && java -cp out AnimalShelterApplication
+java -cp target/classes com.siyang.animalshelter.javabasics.JavaBasicsDemo
 ```
 
 ## ✅ 已完成
@@ -168,7 +186,7 @@ javac -encoding UTF-8 -d out $(find src -name '*.java') && java -cp out AnimalSh
 |---|---|
 | Singleton（eager / synchronized / DCL + volatile） | `src/shelter/IdGenerator.java`、`src/lessons/Lesson10_Singleton.java` |
 | Checked vs Unchecked Exceptions | `src/shelter/AnimalNotFoundException.java`、`Shelter.getByName()` |
-| Functional Interface + Lambda | `Shelter.countWhere(Predicate<Animal>)`，在 `AnimalShelterApplication.java` 中调用 |
+| Functional Interface + Lambda | `Shelter.countWhere(Predicate<Animal>)`，在 `JavaBasicsDemo.java` 中调用 |
 | Marker interface（自定义 + Serializable） | `src/vaccinated/` |
 | Comparator vs Comparable | `Animal.compareTo()`（按 id）、`src/comparison/ComparableDemo.java`、`Shelter.sortedNames()` / `sortedNamesBy(Comparator)` |
 | Interface vs Abstract class | `src/shelter/Animal.java`、`Pet.java`、`Trainable.java`、`src/lessons/Lesson01_Oop.java` |

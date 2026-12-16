@@ -28,3 +28,8 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+### Maven / Spring Boot ###
+target/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+*.iml

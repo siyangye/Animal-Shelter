@@ -31,14 +31,10 @@ public class Shelter {
         this.capacity = capacity;
     }
 
-    /**
-     * TODO(you) 2b: 把 animal 放进这个 shelter。  2 行
-     *   双向关系 (bidirectional) 要两边都更新：
-     *   1. 把 animal 加进我的 list
-     *   2. 告诉 animal：你的 shelter 是我 (this)
-     */
+    /** Puts the animal in this shelter. The relation is bidirectional, so we update both sides. */
     public void addAnimal(Animal animal) {
-        throw new UnsupportedOperationException("TODO 2b");
+        animals.add(animal);      // shelter -> animal: keeps the Java list correct
+        animal.setShelter(this);  // animal -> shelter: the owning side, this sets shelter_id in the database
     }
 
     public Long getId() {

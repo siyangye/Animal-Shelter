@@ -1,10 +1,10 @@
 package com.siyang.animalshelter.javabasics.lessons;
 
-import com.siyang.animalshelter.domain.Animal;
-import com.siyang.animalshelter.domain.Cat;
-import com.siyang.animalshelter.domain.Dog;
-import com.siyang.animalshelter.domain.GuardDog;
-import com.siyang.animalshelter.domain.Trainable;
+import com.siyang.animalshelter.javabasics.shelter.Animal;
+import com.siyang.animalshelter.javabasics.shelter.Cat;
+import com.siyang.animalshelter.javabasics.shelter.Dog;
+import com.siyang.animalshelter.javabasics.shelter.GuardDog;
+import com.siyang.animalshelter.javabasics.shelter.Trainable;
 
 import java.util.ArrayList;
 import java.util.List;

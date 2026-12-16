@@ -1,10 +1,10 @@
 package com.siyang.animalshelter.javabasics;
 
-import com.siyang.animalshelter.domain.Animal;
-import com.siyang.animalshelter.domain.Cat;
-import com.siyang.animalshelter.domain.Dog;
-import com.siyang.animalshelter.domain.IdGenerator;
-import com.siyang.animalshelter.domain.Shelter;
+import com.siyang.animalshelter.javabasics.shelter.Animal;
+import com.siyang.animalshelter.javabasics.shelter.Cat;
+import com.siyang.animalshelter.javabasics.shelter.Dog;
+import com.siyang.animalshelter.javabasics.shelter.IdGenerator;
+import com.siyang.animalshelter.javabasics.shelter.Shelter;
 import com.siyang.animalshelter.javabasics.vaccinated.SerializableDemo;
 import com.siyang.animalshelter.javabasics.vaccinated.VaccinationDemo;
 import com.siyang.animalshelter.javabasics.comparison.ComparableDemo;

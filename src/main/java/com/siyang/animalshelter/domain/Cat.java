@@ -1,16 +1,18 @@
 package com.siyang.animalshelter.domain;
 
+import jakarta.persistence.Entity;
 
-/**
- * EXAMPLE (done for you). Read this first, then complete Dog.java.
- */
-public class Cat extends Animal implements Vaccinated {   // Cat IS-A Animal; Vaccinated is a marker tag
+@Entity
+public class Cat extends Animal {
 
-    public Cat(String name, int age) {
-        super(name, age);                  // call the Animal constructor. It must be the first line.
+    protected Cat() {   // for JPA
     }
 
-    @Override                              // we implement the abstract method from Animal
+    public Cat(String name, int age) {
+        super(name, age);
+    }
+
+    @Override
     public String sound() {
         return "meow";
     }

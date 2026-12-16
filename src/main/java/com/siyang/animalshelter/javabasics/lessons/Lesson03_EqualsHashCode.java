@@ -1,10 +1,10 @@
 package com.siyang.animalshelter.javabasics.lessons;
 
-import com.siyang.animalshelter.domain.Adopter;
-import com.siyang.animalshelter.domain.Cat;
-import com.siyang.animalshelter.domain.Dog;
-import com.siyang.animalshelter.domain.GuardDog;
-import com.siyang.animalshelter.domain.Shelter;
+import com.siyang.animalshelter.javabasics.shelter.Adopter;
+import com.siyang.animalshelter.javabasics.shelter.Cat;
+import com.siyang.animalshelter.javabasics.shelter.Dog;
+import com.siyang.animalshelter.javabasics.shelter.GuardDog;
+import com.siyang.animalshelter.javabasics.shelter.Shelter;
 
 import java.util.ArrayList;
 import java.util.ConcurrentModificationException;

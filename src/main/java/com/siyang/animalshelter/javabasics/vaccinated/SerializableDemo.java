@@ -1,7 +1,7 @@
 package com.siyang.animalshelter.javabasics.vaccinated;
 
-import com.siyang.animalshelter.domain.Adopter;
-import com.siyang.animalshelter.domain.Cat;
+import com.siyang.animalshelter.javabasics.shelter.Adopter;
+import com.siyang.animalshelter.javabasics.shelter.Cat;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

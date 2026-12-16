@@ -1,4 +1,4 @@
-package com.siyang.animalshelter.domain;
+package com.siyang.animalshelter.javabasics.shelter;
 
 /**
  * EXAMPLE: an UNCHECKED exception (extends RuntimeException).

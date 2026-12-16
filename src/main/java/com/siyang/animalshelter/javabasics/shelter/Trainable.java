@@ -1,4 +1,4 @@
-package com.siyang.animalshelter.domain;
+package com.siyang.animalshelter.javabasics.shelter;
 
 /**
  * Animals that can learn tricks. (Lesson 1)

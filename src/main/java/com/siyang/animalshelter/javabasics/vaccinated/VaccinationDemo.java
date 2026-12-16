@@ -1,9 +1,9 @@
 package com.siyang.animalshelter.javabasics.vaccinated;
 
-import com.siyang.animalshelter.domain.Animal;
-import com.siyang.animalshelter.domain.Cat;
-import com.siyang.animalshelter.domain.Dog;
-import com.siyang.animalshelter.domain.Vaccinated;
+import com.siyang.animalshelter.javabasics.shelter.Animal;
+import com.siyang.animalshelter.javabasics.shelter.Cat;
+import com.siyang.animalshelter.javabasics.shelter.Dog;
+import com.siyang.animalshelter.javabasics.shelter.Vaccinated;
 
 /** Our own marker interface: Vaccinated. Cat has the tag, Dog does not. */
 public class VaccinationDemo {

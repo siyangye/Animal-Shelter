@@ -1,8 +1,8 @@
 package com.siyang.animalshelter.javabasics.comparison;
 
-import com.siyang.animalshelter.domain.Animal;
-import com.siyang.animalshelter.domain.Cat;
-import com.siyang.animalshelter.domain.Dog;
+import com.siyang.animalshelter.javabasics.shelter.Animal;
+import com.siyang.animalshelter.javabasics.shelter.Cat;
+import com.siyang.animalshelter.javabasics.shelter.Dog;
 
 /** Comparable: compare TWO animals directly with Animal.compareTo (by id). */
 public class ComparableDemo {

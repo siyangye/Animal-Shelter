@@ -51,7 +51,7 @@ src/main/java/com/siyang/animalshelter/
 ├── controller/     REST API
 ├── service/        业务规则
 ├── repository/     Spring Data JPA
-├── domain/         entity（从 shelter/ 迁移）
+├── domain/         JPA entity（旧的纯 Java 类在 javabasics/shelter/）
 ├── dto/            request / response
 ├── exception/      自定义异常 + global handler
 ├── config/         配置类
@@ -165,7 +165,7 @@ autoscaling、ALB / NLB、ECS / EKS、真实的高并发压测数据。题库里
 
 | 改造前 | 改造后 |
 |---|---|
-| `src/shelter/*`、`src/vaccinated/Vaccinated.java` | `domain/` |
+| `src/shelter/*`、`src/vaccinated/Vaccinated.java` | `javabasics/shelter/`（`domain/` 里是新的 JPA entity） |
 | `src/AnimalShelterApplication.java`（原来的 `main`） | `javabasics/JavaBasicsDemo.java` |
 | `src/lessons`、`concurrency`、`comparison`、`optional`、`util` | `javabasics/` 下同名 package |
 | `src/vaccinated/*Demo.java` | `javabasics/vaccinated/` |

@@ -1,6 +1,6 @@
 package com.siyang.animalshelter.javabasics.lessons;
 
-import com.siyang.animalshelter.domain.IdGenerator;
+import com.siyang.animalshelter.javabasics.shelter.IdGenerator;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;

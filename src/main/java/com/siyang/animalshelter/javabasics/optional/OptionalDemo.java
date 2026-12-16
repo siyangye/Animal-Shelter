@@ -1,8 +1,8 @@
 package com.siyang.animalshelter.javabasics.optional;
 
-import com.siyang.animalshelter.domain.Animal;
-import com.siyang.animalshelter.domain.AnimalNotFoundException;
-import com.siyang.animalshelter.domain.Shelter;
+import com.siyang.animalshelter.javabasics.shelter.Animal;
+import com.siyang.animalshelter.javabasics.shelter.AnimalNotFoundException;
+import com.siyang.animalshelter.javabasics.shelter.Shelter;
 
 import java.util.Optional;
 import java.util.function.Supplier;

@@ -1,52 +1,52 @@
 package com.siyang.animalshelter.domain;
 
-import java.io.Serializable;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.Table;
 
 /**
- * An animal in the shelter. (Lesson 1)
- *
- * Interview Q: "What are the four pillars of OOP?"  (Notion section 6)
- *
- *  - ABSTRACTION:   this class is `abstract`. You cannot write `new Animal(...)`.
- *                   It says WHAT every animal can do (sound()), not HOW.
- *  - ENCAPSULATION: the fields are `private`. Other classes use the getters,
- *                   and only haveBirthday() can change the age.
- *  - INHERITANCE:   Cat and Dog `extends Animal`, so they get name, age,
- *                   getName(), describe() ... without writing them again.
- *  - POLYMORPHISM:  describe() calls sound(). The JVM runs the Cat or Dog
- *                   version, depending on the real object.
+ * The Spring Boot version of your Animal class. Compare it with javabasics/shelter/Animal.java.
  */
-public abstract class Animal implements Serializable, Comparable<Animal> {   // marker interface: "this can be serialized"
+@Entity                                                  // this class is mapped to a database table
+@Table(name = "animals")                                 // the name of the table
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)    // Cat, Dog, GuardDog share this ONE table
+@DiscriminatorColumn(name = "species")                   // this column tells which subclass a row is
+public abstract class Animal {
 
-    // Version number of the serialized form. Change it when the fields change in an incompatible way.
-    private static final long serialVersionUID = 1L;
+    @Id                                                  // primary key
+    @GeneratedValue(strategy = GenerationType.IDENTITY)  // the database makes the id (replaces IdGenerator)
+    private Long id;                                     // null until the animal is saved
 
-    private final int id;        // final: given once by IdGenerator, never changes
-    private final String name;   // final: the name never changes after the constructor
-    private int age;             // not final: haveBirthday() changes it
+    private String name;   // not final: JPA creates an empty object first, then fills the fields
+    private int age;
 
-    /** protected: only subclasses (and classes in this package) can call it. */
+    /** JPA needs a constructor with no arguments. */
+    protected Animal() {
+    }
+
     protected Animal(String name, int age) {
-        this.id = IdGenerator.getInstance().nextId();   // the singleton: every new animal gets the next number
         this.name = name;
         this.age = age;
     }
 
-    /** ABSTRACT method: no body here. Every subclass MUST implement it. */
     public abstract String sound();
 
-    /** A normal method that all subclasses inherit. */
-    public String describe() {
-        return name + " (" + age + ") says " + sound();
-    }
-
-    /** The class name of the real object: "Cat", "Dog", "GuardDog". (Lesson 2) */
     public String species() {
         return getClass().getSimpleName();
     }
 
-    public void haveBirthday() {
-        age++;      // the same as: age = age + 1;
+    public void update(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getName() {
@@ -55,14 +55,5 @@ public abstract class Animal implements Serializable, Comparable<Animal> {   // 
 
     public int getAge() {
         return age;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    @Override //override method from Comparable interface:
-    public int compareTo(Animal other) {
-        return Integer.compare(this.id, other.id);   // natural order: by id, small -> large (id is final and unique)
     }
 }

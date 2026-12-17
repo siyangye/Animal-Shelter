@@ -2,6 +2,9 @@ package com.siyang.animalshelter.domain;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /** The JPA entity for an animal. */
 @Entity                                                  // this class is mapped to a database table
 @Table(name = "animals")                                 // the name of the table
@@ -20,6 +23,16 @@ public abstract class Animal {
     @ManyToOne(fetch = FetchType.LAZY)   // load the shelter only when someone uses it
     @JoinColumn(name = "shelter_id")     // the name of the foreign key column
     private Shelter shelter;
+
+    // TODO(you) 3a: 把 @Transient 换成正确的关系注解。
+    //   - 这一边是 owner，由它来描述中间表 (join table)，用两个注解：关系注解 + @JoinTable
+    //   - @JoinTable 里三样：name = "animal_vaccines"
+    //       joinColumns        = @JoinColumn(name = ...)   指向【我】的外键："animal_id"
+    //       inverseJoinColumns = @JoinColumn(name = ...)   指向【对方】的外键："vaccine_id"
+    @ManyToMany
+    @JoinColumn(name = "vaccine_id")
+    private Set<Vaccine> vaccines = new HashSet<>();
+
 
     /** JPA needs a constructor with no arguments. */
     protected Animal() {
@@ -47,6 +60,18 @@ public abstract class Animal {
 
     void setShelter(Shelter shelter) {   // package-private: only Shelter.addAnimal() should call it
         this.shelter = shelter;
+    }
+
+    /**
+     * TODO(you) 3b: 记录这只 animal 打了这种 vaccine。  2 行
+     *   和 Shelter.addAnimal() 一样要更新两边，只是这次两边都是 collection。
+     */
+    public void addVaccine(Vaccine vaccine) {
+        throw new UnsupportedOperationException("TODO 3b");
+    }
+
+    public Set<Vaccine> getVaccines() {
+        return vaccines;
     }
 
     public Long getId() {

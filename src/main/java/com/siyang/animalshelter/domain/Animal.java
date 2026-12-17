@@ -67,7 +67,9 @@ public abstract class Animal {
      *   和 Shelter.addAnimal() 一样要更新两边，只是这次两边都是 collection。
      */
     public void addVaccine(Vaccine vaccine) {
-        throw new UnsupportedOperationException("TODO 3b");
+        vaccines.add(vaccine);
+        vaccine.getAnimals().add(this);
+
     }
 
     public Set<Vaccine> getVaccines() {

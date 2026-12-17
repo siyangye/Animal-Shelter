@@ -24,13 +24,13 @@ public abstract class Animal {
     @JoinColumn(name = "shelter_id")     // the name of the foreign key column
     private Shelter shelter;
 
-    // TODO(you) 3a: 把 @Transient 换成正确的关系注解。
-    //   - 这一边是 owner，由它来描述中间表 (join table)，用两个注解：关系注解 + @JoinTable
-    //   - @JoinTable 里三样：name = "animal_vaccines"
-    //       joinColumns        = @JoinColumn(name = ...)   指向【我】的外键："animal_id"
-    //       inverseJoinColumns = @JoinColumn(name = ...)   指向【对方】的外键："vaccine_id"
+    // Many animals <-> many vaccines. This is the owning side: it describes the join table.
     @ManyToMany
-    @JoinColumn(name = "vaccine_id")
+    @JoinTable(
+            name = "animal_vaccines",                           // the join table
+            joinColumns = @JoinColumn(name = "animal_id"),      // foreign key that points to me (Animal)
+            inverseJoinColumns = @JoinColumn(name = "vaccine_id") // foreign key that points to the other side (Vaccine)
+    )
     private Set<Vaccine> vaccines = new HashSet<>();
 
 

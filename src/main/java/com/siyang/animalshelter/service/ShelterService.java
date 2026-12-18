@@ -35,13 +35,9 @@ public class ShelterService {
     }
 
     /**
-     * TODO(you) 2c: 把一只已有的 animal 放进一个已有的 shelter。  约 6 行
-     *   1. 查 shelter，没有 -> ShelterNotFoundException
-     *   2. 查 animal，没有 -> AnimalNotFoundException
-     *   3. 用你在 2b 写的方法连接两者
-     *   4. 返回这只 animal 的 DTO
-     *   方法上加 @Transactional（org.springframework.transaction.annotation）。
-     *   想一想：你可能不需要调用 save()。为什么？（提示词：dirty checking）
+     * Puts an existing animal into an existing shelter and returns the animal.
+     * Throws ShelterNotFoundException or AnimalNotFoundException (404) if an id does not exist.
+     * No save() is needed: inside a transaction, Hibernate saves the change by dirty checking.
      */
     @Transactional
     public AnimalResponse addAnimal(Long shelterId, Long animalId) {

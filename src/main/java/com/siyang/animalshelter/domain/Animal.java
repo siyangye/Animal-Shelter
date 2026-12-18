@@ -62,14 +62,10 @@ public abstract class Animal {
         this.shelter = shelter;
     }
 
-    /**
-     * TODO(you) 3b: 记录这只 animal 打了这种 vaccine。  2 行
-     *   和 Shelter.addAnimal() 一样要更新两边，只是这次两边都是 collection。
-     */
+    /** Records that this animal got this vaccine. A bidirectional relation: update both sides. */
     public void addVaccine(Vaccine vaccine) {
-        vaccines.add(vaccine);
-        vaccine.getAnimals().add(this);
-
+        vaccines.add(vaccine);              // owning side: this writes the row in animal_vaccines
+        vaccine.getAnimals().add(this);     // other side: keeps the objects in memory consistent
     }
 
     public Set<Vaccine> getVaccines() {

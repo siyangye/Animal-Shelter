@@ -1,13 +1,18 @@
 package com.siyang.animalshelter.service;
 
+import com.siyang.animalshelter.domain.Animal;
 import com.siyang.animalshelter.domain.Vaccine;
 import com.siyang.animalshelter.dto.AnimalResponse;
 import com.siyang.animalshelter.dto.CreateVaccineRequest;
 import com.siyang.animalshelter.dto.VaccineResponse;
+import com.siyang.animalshelter.exception.AnimalNotFoundException;
+import com.siyang.animalshelter.exception.VaccineNotFoundException;
 import com.siyang.animalshelter.repository.AnimalRepository;
 import com.siyang.animalshelter.repository.VaccineRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -26,20 +31,29 @@ public class VaccineService {
     }
 
     /**
-     * TODO(you) 3c: 给一只 animal 打一种 vaccine，返回这只 animal 的 DTO。
-     *   和 2c 几乎一样：查两个 -> 连起来（用 3b）-> 返回。
-     *   animal 不存在 -> AnimalNotFoundException；vaccine 不存在 -> VaccineNotFoundException
-     *   别忘了方法上的注解，否则不会 dirty checking。
+     * Gives one vaccine to one animal and returns the animal.
+     * Throws AnimalNotFoundException or VaccineNotFoundException (404) if an id does not exist.
+     * No save() is needed: inside a transaction, Hibernate saves the change by dirty checking.
      */
+    @Transactional
     public AnimalResponse giveVaccine(Long animalId, Long vaccineId) {
-        throw new UnsupportedOperationException("TODO 3c");
+        Vaccine vaccine = vaccineRepository.findById(vaccineId).orElseThrow(() -> new VaccineNotFoundException(vaccineId));
+        Animal animal = animalRepository.findById(animalId).orElseThrow(() -> new AnimalNotFoundException(animalId));
+        animal.addVaccine(vaccine);
+        return AnimalResponse.from(animal);
     }
 
     /**
-     * TODO(you) 3d: 返回这只 animal 打过的所有 vaccine。
-     *   和 2d 几乎一样。animal 不存在 -> AnimalNotFoundException
+     * Returns all vaccines that one animal has received.
+     * Throws AnimalNotFoundException (404) if the animal does not exist.
      */
+    @Transactional(readOnly = true)// the many to many relationship is lazy loading.
     public List<VaccineResponse> findVaccines(Long animalId) {
-        throw new UnsupportedOperationException("TODO 3d");
+        Animal animal = animalRepository.findById(animalId).orElseThrow(() -> new AnimalNotFoundException(animalId));
+        List<VaccineResponse> responses = new ArrayList<>();
+        for (Vaccine v: animal.getVaccines()){
+            responses.add(VaccineResponse.from(v));
+        }
+        return responses;
     }
 }

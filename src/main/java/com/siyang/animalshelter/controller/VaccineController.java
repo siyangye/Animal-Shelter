@@ -25,14 +25,15 @@ public class VaccineController {
         return vaccineService.create(request);
     }
 
-    // TODO(you) 3c: PUT /api/animals/{animalId}/vaccines/{vaccineId}，成功返回 200。
-    //   注意这个 class 的 @RequestMapping 已经是 "/api"
-    public AnimalResponse giveVaccine(Long animalId, Long vaccineId) {
-        throw new UnsupportedOperationException("TODO 3c");
+    /** PUT /api/animals/{animalId}/vaccines/{vaccineId} -> 200 OK, or 404 if an id does not exist */
+    @PutMapping("/animals/{animalId}/vaccines/{vaccineId}")
+    public AnimalResponse giveVaccine(@PathVariable Long animalId, @PathVariable Long vaccineId) {
+        return vaccineService.giveVaccine(animalId,vaccineId);
     }
 
-    // TODO(you) 3d: GET /api/animals/{animalId}/vaccines，成功返回 200。
-    public List<VaccineResponse> findVaccines(Long animalId) {
-        throw new UnsupportedOperationException("TODO 3d");
+    /** GET /api/animals/{animalId}/vaccines -> 200 OK, or 404 if the animal does not exist */
+    @GetMapping("/animals/{animalId}/vaccines")
+    public List<VaccineResponse> findVaccines(@PathVariable Long animalId) {
+        return vaccineService.findVaccines(animalId);
     }
 }

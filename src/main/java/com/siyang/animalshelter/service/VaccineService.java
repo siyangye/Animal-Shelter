@@ -64,6 +64,18 @@ public class VaccineService {
     }
 
     /**
+     * Counts the vaccines of one animal.
+     *
+     * 5a: 这个方法现在【没有】@Transactional。运行 LazyInitHelloTest，读一读 exception 的信息。
+     * 5b: 修复它（只需要加一行注解）。
+     */
+    @Transactional(readOnly = true)
+    public int countVaccines(Long animalId) {
+        Animal animal = animalRepository.findById(animalId).orElseThrow(() -> new AnimalNotFoundException(animalId));
+        return animal.getVaccines().size();   // vaccines is LAZY: it is loaded only now, here
+    }
+
+    /**
      * Returns all vaccines that one animal has received.
      * Throws AnimalNotFoundException (404) if the animal does not exist.
      */

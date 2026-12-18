@@ -19,5 +19,6 @@ public interface AnimalRepository extends JpaRepository<Animal, Long> {
     //   - left：没打过疫苗的 animal 也要出现
     //   - distinct：join 会让同一只 animal 出现多次，去重
     //   然后到 VaccineService.report() 里把 findAll() 换成这个方法。
-    // List<Animal> findAllWithVaccines();   <- 取消注释，并加上 @Query
+    @Query("select distinct a from Animal a left join fetch a.vaccines")
+    List<Animal> findAllWithVaccines();
 }

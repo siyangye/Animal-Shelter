@@ -53,7 +53,7 @@ public class VaccineService {
     @Transactional(readOnly = true)
     public List<AnimalVaccineReport> report() {
         List<AnimalVaccineReport> result = new ArrayList<>();
-        for (Animal animal : animalRepository.findAll()) {
+        for (Animal animal : animalRepository.findAllWithVaccines()) {
             List<String> names = new ArrayList<>();
             for (Vaccine vaccine : animal.getVaccines()) {   // LAZY: this line sends 1 SQL for EACH animal
                 names.add(vaccine.getName());

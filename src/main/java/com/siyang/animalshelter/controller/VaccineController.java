@@ -1,6 +1,7 @@
 package com.siyang.animalshelter.controller;
 
 import com.siyang.animalshelter.dto.AnimalResponse;
+import com.siyang.animalshelter.dto.AnimalVaccineReport;
 import com.siyang.animalshelter.dto.CreateVaccineRequest;
 import com.siyang.animalshelter.dto.VaccineResponse;
 import com.siyang.animalshelter.service.VaccineService;
@@ -23,6 +24,12 @@ public class VaccineController {
     @ResponseStatus(HttpStatus.CREATED)
     public VaccineResponse create(@RequestBody CreateVaccineRequest request) {
         return vaccineService.create(request);
+    }
+
+    /** GET /api/animals/vaccine-report -> every animal with its vaccine names (used to see the N+1 problem) */
+    @GetMapping("/animals/vaccine-report")
+    public List<AnimalVaccineReport> report() {
+        return vaccineService.report();
     }
 
     /** PUT /api/animals/{animalId}/vaccines/{vaccineId} -> 200 OK, or 404 if an id does not exist */

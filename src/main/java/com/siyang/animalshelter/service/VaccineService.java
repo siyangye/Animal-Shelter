@@ -3,6 +3,7 @@ package com.siyang.animalshelter.service;
 import com.siyang.animalshelter.domain.Animal;
 import com.siyang.animalshelter.domain.Vaccine;
 import com.siyang.animalshelter.dto.AnimalResponse;
+import com.siyang.animalshelter.dto.AnimalVaccineReport;
 import com.siyang.animalshelter.dto.CreateVaccineRequest;
 import com.siyang.animalshelter.dto.VaccineResponse;
 import com.siyang.animalshelter.exception.AnimalNotFoundException;
@@ -41,6 +42,25 @@ public class VaccineService {
         Animal animal = animalRepository.findById(animalId).orElseThrow(() -> new AnimalNotFoundException(animalId));
         animal.addVaccine(vaccine);
         return AnimalResponse.from(animal);
+    }
+
+    /**
+     * Lists every animal with the names of its vaccines.
+     *
+     * 4a: 先跑一次，看 console 里的 SQL：1 条查 animals，然后【每只 animal 一条】查 vaccines。这就是 N+1。
+     * 4b: 在 AnimalRepository 里写 findAllWithVaccines()（JOIN FETCH），再把下面的 findAll() 换成它。
+     */
+    @Transactional(readOnly = true)
+    public List<AnimalVaccineReport> report() {
+        List<AnimalVaccineReport> result = new ArrayList<>();
+        for (Animal animal : animalRepository.findAll()) {
+            List<String> names = new ArrayList<>();
+            for (Vaccine vaccine : animal.getVaccines()) {   // LAZY: this line sends 1 SQL for EACH animal
+                names.add(vaccine.getName());
+            }
+            result.add(new AnimalVaccineReport(animal.getName(), names));
+        }
+        return result;
     }
 
     /**

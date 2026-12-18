@@ -1,6 +1,7 @@
 package com.siyang.animalshelter.repository;
 
 import com.siyang.animalshelter.domain.Animal;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -20,14 +21,20 @@ public interface AnimalRepository extends JpaRepository<Animal, Long> {
     @Query("select distinct a from Animal a left join fetch a.vaccines")
     List<Animal> findAllWithVaccines();
 
+    // 4c: the same result as findAllWithVaccines(), but without any query text.
+    // The method name must be something Spring Data can read as a derived query:
+    // "findAllBy" with nothing after "By" means "find all animals". A name like
+    // "findAllWithGraph" fails at startup: Spring looks for a property called "WithGraph" in Animal.
+    // @EntityGraph tells Hibernate to load the "vaccines" collection in the same SQL (a join).
+    @EntityGraph(attributePaths = "vaccines")
+    List<Animal> findAllBy();
+
     /**
-     * TODO(you) 6a: GROUP BY。每个 species 有几只？
-     *   1. 删掉下面的 default 方法体，改成没有 body 的方法：List<SpeciesCount> countBySpecies();
-     *   2. 加 @Query(value = "...", nativeQuery = true)，写一条 SQL：
-     *        select species as species, count(*) as total from animals group by species
-     *      alias 要和 SpeciesCount 的 getter 对上。（species 是 discriminator column，JPQL 里没有这个 field，所以用 native SQL）
+     * GROUP BY: how many animals of each species.
+     * It is a native SQL query because "species" is the discriminator column: JPQL has no field for it.
+     * The aliases (species, total) must match the getters of SpeciesCount (getSpecies, getTotal).
      */
-    default List<SpeciesCount> countBySpecies() {
-        throw new UnsupportedOperationException("TODO 6a");
-    }
+    @Query(value = "select species as species, count(*) as total from animals group by species",
+            nativeQuery = true)
+    List<SpeciesCount> countBySpecies();
 }

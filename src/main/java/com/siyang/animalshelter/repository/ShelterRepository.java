@@ -2,30 +2,35 @@ package com.siyang.animalshelter.repository;
 
 import com.siyang.animalshelter.domain.Shelter;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
 public interface ShelterRepository extends JpaRepository<Shelter, Long> {
 
     /**
-     * TODO(you) 6b: INNER JOIN + GROUP BY + HAVING。animal 数量【大于】min 的 shelter。
-     *   把 default 改成抽象方法，加 @Query（JPQL）：
-     *     select s.name as name, count(a) as total
-     *     from Shelter s join s.animals a
-     *     group by s.name
-     *     having count(a) > :min
-     *   参数要加 @Param("min")。
+     * INNER JOIN + GROUP BY + HAVING: shelters that have MORE than min animals.
+     * "join" is an inner join, so a shelter with no animals does not appear in the result.
+     * HAVING filters the groups after GROUP BY (WHERE filters rows before it).
      */
-    default List<ShelterAnimalCount> sheltersWithMoreThan(long min) {
-        throw new UnsupportedOperationException("TODO 6b");
-    }
+    @Query("""
+            select s.name as name, count(a) as total
+            from Shelter s join s.animals a
+            group by s.name
+            having count(a) > :min
+            """)
+    List<ShelterAnimalCount> sheltersWithMoreThan(@Param("min") long min);
 
     /**
-     * TODO(you) 6c: LEFT JOIN。所有 shelter 和它们的 animal 数量，没有 animal 的显示 0。
-     *   和 6b 几乎一样，去掉 having，并把 join 换成 left join。
-     *   想一想：6b 的 join 为什么会让 Empty Place 消失？
+     * LEFT JOIN: every shelter with its animal count, including shelters with 0 animals.
+     * A left join keeps every row from the left table (Shelter), even if nothing matches on the right.
+     * count(a) counts only non-null animals, so an empty shelter gets 0 (count(*) would give 1).
      */
-    default List<ShelterAnimalCount> countAnimalsPerShelter() {
-        throw new UnsupportedOperationException("TODO 6c");
-    }
+    @Query("""
+            select s.name as name, count(a) as total
+            from Shelter s left join s.animals a
+            group by s.name
+            """)
+    List<ShelterAnimalCount> countAnimalsPerShelter();
 }

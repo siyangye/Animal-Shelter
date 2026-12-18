@@ -46,16 +46,14 @@ public class VaccineService {
 
     /**
      * Lists every animal with the names of its vaccines.
-     *
-     * 4a: 先跑一次，看 console 里的 SQL：1 条查 animals，然后【每只 animal 一条】查 vaccines。这就是 N+1。
-     * 4b: 在 AnimalRepository 里写 findAllWithVaccines()（JOIN FETCH），再把下面的 findAll() 换成它。
+     * findAllBy() loads the animals and their vaccines in ONE SQL (@EntityGraph), so there is no N+1 problem.
      */
     @Transactional(readOnly = true)
     public List<AnimalVaccineReport> report() {
         List<AnimalVaccineReport> result = new ArrayList<>();
-        for (Animal animal : animalRepository.findAllWithVaccines()) {
+        for (Animal animal : animalRepository.findAllBy()) {
             List<String> names = new ArrayList<>();
-            for (Vaccine vaccine : animal.getVaccines()) {   // LAZY: this line sends 1 SQL for EACH animal
+            for (Vaccine vaccine : animal.getVaccines()) {   // already loaded by the join: no extra SQL here
                 names.add(vaccine.getName());
             }
             result.add(new AnimalVaccineReport(animal.getName(), names));

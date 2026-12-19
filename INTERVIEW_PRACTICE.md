@@ -92,10 +92,10 @@ src/test/java/      测试
 - [x] **SQL JOIN**：INNER / LEFT / RIGHT JOIN、`GROUP BY`、`HAVING`（例如：每个 species 有几只、哪个 shelter 超过 N 只）。在 H2 console 里写，或写成 JPQL / native query
 
 ## 阶段 ② Spring Core
-- [ ] **创建 bean 的方式**：`@Component`（component scanning）vs `@Configuration` + `@Bean`
-- [ ] **DI 的 3 种方式**：constructor（推荐）/ setter / field injection，对比 immutability、testability、NPE
-- [ ] **Dependency ambiguity**：写一个 `NotificationService` 接口和两个实现（email / SMS，用日志模拟），制造冲突，再用 `@Primary`、`@Qualifier`、`ObjectProvider` 解决
-- [ ] **Bean lifecycle**：instantiation → DI → `BeanPostProcessor` → `@PostConstruct` → `@PreDestroy`，用日志打印每一步
+- [x] **创建 bean 的方式**：`@Component`（component scanning）vs `@Configuration` + `@Bean`
+- [x] **DI 的 3 种方式**：constructor（推荐）/ setter / field injection，对比 immutability、testability、NPE
+- [x] **Dependency ambiguity**：写一个 `NotificationService` 接口和两个实现（email / SMS，用日志模拟），制造冲突，再用 `@Primary`、`@Qualifier`、`ObjectProvider` 解决
+- [x] **Bean lifecycle**：instantiation → DI → `BeanPostProcessor` → `@PostConstruct` → `@PreDestroy`，用日志打印每一步
 
 ## 阶段 ③ 配置
 - [ ] **`@Profile`**：dev 用 H2，另一个 profile 用 Docker 里的 PostgreSQL（`application-{env}.yml`、`spring.profiles.active`）

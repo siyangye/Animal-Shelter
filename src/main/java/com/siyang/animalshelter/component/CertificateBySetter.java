@@ -1,5 +1,6 @@
 package com.siyang.animalshelter.component;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Clock;
@@ -12,12 +13,15 @@ public class CertificateBySetter {
     private AnimalNameFormatter formatter;
     private Clock clock;
 
-    // TODO(you) 7b-2: save the parameter in the field AND tell Spring to call this setter (one annotation).
+    // @Autowired on a setter: after Spring creates the object, it calls this method with the bean.
+    @Autowired
     public void setFormatter(AnimalNameFormatter formatter) {
+        this.formatter = formatter;
     }
 
-    // TODO(you) 7b-2: same for the clock.
+    @Autowired
     public void setClock(Clock clock) {
+        this.clock = clock;
     }
 
     public String certificate(String animalName) {

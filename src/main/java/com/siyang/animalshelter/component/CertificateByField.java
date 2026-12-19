@@ -1,5 +1,6 @@
 package com.siyang.animalshelter.component;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Clock;
@@ -9,8 +10,11 @@ import java.time.LocalDate;
 @Component
 public class CertificateByField {
 
-    // TODO(you) 7b-3: put the injection annotation on each field. No constructor, no setter.
+    // @Autowired on a field: Spring sets the private field directly (with reflection).
+    // There is no constructor and no setter, so these fields cannot be final.
+    @Autowired
     private AnimalNameFormatter formatter;
+    @Autowired
     private Clock clock;
 
     public String certificate(String animalName) {

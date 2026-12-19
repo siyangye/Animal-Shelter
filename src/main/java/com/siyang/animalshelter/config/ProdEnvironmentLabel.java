@@ -1,9 +1,11 @@
 package com.siyang.animalshelter.config;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-// TODO(you) 8a-3: create this bean ONLY when the profile "prod" is active. One annotation.
+// This bean exists ONLY when the profile "prod" is active.
 @Component
+@Profile("prod")
 public class ProdEnvironmentLabel implements EnvironmentLabel {
 
     @Override

@@ -1,9 +1,11 @@
 package com.siyang.animalshelter.config;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-// TODO(you) 8a-2: create this bean ONLY when the profile "dev" is active. One annotation.
+// This bean exists ONLY when the profile "dev" is active.
 @Component
+@Profile("dev")
 public class DevEnvironmentLabel implements EnvironmentLabel {
 
     @Override

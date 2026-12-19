@@ -1,5 +1,7 @@
 package com.siyang.animalshelter.config;
 
+import com.siyang.animalshelter.settings.ShelterProperties;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -7,6 +9,7 @@ import java.time.Clock;
 
 /** A configuration class: it holds @Bean methods. */
 @Configuration
+@EnableConfigurationProperties(ShelterProperties.class)   // registers ShelterProperties as a bean
 public class AppConfig {
 
     /**

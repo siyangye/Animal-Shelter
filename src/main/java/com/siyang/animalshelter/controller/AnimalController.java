@@ -18,6 +18,9 @@ import java.util.List;
  *   @RequestBody                  把请求的 JSON 转成 Java 对象
  *   @ResponseStatus(HttpStatus.X) 指定成功时的状态码（默认 200）
  */
+// TODO(you) 9b-5: validate the PATH VARIABLE of findById. Two parts: (1) a rule on the parameter: id must be positive;
+//   (2) one annotation on this class, because @Valid alone does not check simple parameters (find out which one).
+//   After this, GET /api/animals/0 returns 500 until you do 9b-6. Find out why.
 @RestController
 @RequestMapping("/api/animals")
 public class AnimalController {
@@ -34,7 +37,10 @@ public class AnimalController {
         return animalService.findAll();
     }
 
-    /** POST /api/animals -> 201 Created */
+    /**
+     * POST /api/animals -> 201 Created
+     * TODO(you) 9b-3: tell Spring to validate the body, so the annotations on the DTO are checked. (Put it before @RequestBody.)
+     */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AnimalResponse create(@RequestBody CreateAnimalRequest request) {
@@ -48,7 +54,10 @@ public class AnimalController {
         return animalService.findById(id);
     }
 
-    /** PUT /api/animals/{id} -> 200 OK, or 404 if the id does not exist */
+    /**
+     * PUT /api/animals/{id} -> 200 OK, or 404 if the id does not exist
+     * TODO(you) 9b-3: validate the body here too.
+     */
     @PutMapping("/{id}")
     public AnimalResponse update(@PathVariable Long id, @RequestBody UpdateAnimalRequest request) {
         return animalService.update(id, request);

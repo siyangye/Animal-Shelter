@@ -20,6 +20,7 @@ public class VaccineController {
         this.vaccineService = vaccineService;
     }
 
+    // TODO(you) 9b-3: validate the body here too.
     @PostMapping("/vaccines")
     @ResponseStatus(HttpStatus.CREATED)
     public VaccineResponse create(@RequestBody CreateVaccineRequest request) {

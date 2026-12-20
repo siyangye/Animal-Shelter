@@ -54,6 +54,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .body(ErrorResponse.of(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error"));
     }
 
+    // TODO(you) 9b-4: a request body that fails validation throws MethodArgumentNotValidException.
+    //   The parent class already has a method for it: override handleMethodArgumentNotValid(...) (look at its signature).
+    //   Return 400 with a ValidationErrorResponse (already written in dto/):
+    //     message = "Validation failed", fieldErrors = field name -> reason.
+    //   Get the errors from ex.getBindingResult().getFieldErrors().
+    //   Careful: one field can have 2 errors at once (for example blank AND too long). A Map cannot hold the same key twice.
+    //   Do not put ex.getMessage() in the body: it lists Java class names.
+
+    // TODO(you) 9b-6: a failed @Validated check on a path variable throws ConstraintViolationException
+    //   (jakarta.validation). Add an @ExceptionHandler for it: 400 with an ErrorResponse.
+    //   Build the message from e.getConstraintViolations() (each one has getMessage()).
+
     /**
      * Spring's own errors (bad JSON 400, unknown URL 404, wrong method 405, ...) already have the right status.
      * The parent class handles them. Here we only change the body to our ErrorResponse shape.

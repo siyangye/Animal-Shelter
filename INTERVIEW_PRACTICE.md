@@ -103,7 +103,7 @@ src/test/java/      测试
 - [ ] Connection pool：`spring.datasource.hikari.*`，把连接池调小，观察排队（可选）
 
 ## 阶段 ④ 错误处理与校验
-- [ ] **Global Exception Handler**：`@RestControllerAdvice` + `@ExceptionHandler`、统一的 `ErrorResponse`、自定义异常、HTTP 状态码
+- [x] **Global Exception Handler**：`@RestControllerAdvice` + `@ExceptionHandler`、统一的 `ErrorResponse`、自定义异常、HTTP 状态码
   - `AnimalNotFoundException` → 404
   - 新增 `ShelterFullException`（超过 `capacity`）→ 409
 - [ ] **Spring Validation**：`@Valid` vs `@Validated`、`@NotBlank`、`@NotNull`、`@Size`、`@Min`、`BindingResult` / `ConstraintViolation`

@@ -19,6 +19,7 @@ public class ShelterController {
         this.shelterService = shelterService;
     }
 
+    // TODO(you) 9b-3: validate the body here too.
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ShelterResponse create(@RequestBody CreateShelterRequest request) {

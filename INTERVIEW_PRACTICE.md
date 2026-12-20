@@ -106,7 +106,7 @@ src/test/java/      测试
 - [x] **Global Exception Handler**：`@RestControllerAdvice` + `@ExceptionHandler`、统一的 `ErrorResponse`、自定义异常、HTTP 状态码
   - `AnimalNotFoundException` → 404
   - 新增 `ShelterFullException`（超过 `capacity`）→ 409
-- [ ] **Spring Validation**：`@Valid` vs `@Validated`、`@NotBlank`、`@NotNull`、`@Size`、`@Min`、`BindingResult` / `ConstraintViolation`
+- [x] **Spring Validation**：`@Valid` vs `@Validated`、`@NotBlank`、`@NotNull`、`@Size`、`@Min`、`BindingResult` / `ConstraintViolation`
 
 ## 阶段 ⑤ 测试（建议从阶段 ① 开始边写边测）
 - [ ] **JUnit 5 注解**：`@Test`、`@BeforeEach`、`@AfterEach`、`@BeforeAll`、`@AfterAll`、`@Disabled`、`@ExtendWith`

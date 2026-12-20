@@ -3,41 +3,66 @@ package com.siyang.animalshelter.exception;
 import com.siyang.animalshelter.dto.ErrorResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 /**
  * ONE place that turns exceptions into HTTP responses.
  * Before: each exception class had its own @ResponseStatus, and the response had no body.
  * Now: every error returns the same ErrorResponse JSON.
  */
-// TODO(you) 9a-1: make Spring use this class as a global handler for ALL controllers. One annotation on the class.
-public class GlobalExceptionHandler {
+@ControllerAdvice
+public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    // TODO(you) 9a-2: handle AnimalNotFoundException, ShelterNotFoundException and VaccineNotFoundException
-    //   in this ONE method. Answer 404 with ErrorResponse.of(HttpStatus.NOT_FOUND, e.getMessage()).
-    //   Hint: @ExceptionHandler can take several exception classes: @ExceptionHandler({A.class, B.class})
+    /** One method for all three "not found" exceptions. They share the parent type RuntimeException. */
+    @ExceptionHandler({AnimalNotFoundException.class, ShelterNotFoundException.class, VaccineNotFoundException.class})
     public ResponseEntity<ErrorResponse> handleNotFound(RuntimeException e) {
-        throw new UnsupportedOperationException("TODO 9a-2");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ErrorResponse.of(HttpStatus.NOT_FOUND, e.getMessage()));
     }
 
-    // TODO(you) 9a-3: handle UnknownSpeciesException -> 400 Bad Request.
+    /** The client sent a species we do not know: this is the client's mistake, so 400. */
+    @ExceptionHandler(UnknownSpeciesException.class)
     public ResponseEntity<ErrorResponse> handleUnknownSpecies(UnknownSpeciesException e) {
-        throw new UnsupportedOperationException("TODO 9a-3");
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ErrorResponse.of(HttpStatus.BAD_REQUEST, e.getMessage()));
     }
 
-    // TODO(you) 9a-4: handle ShelterFullException -> 409 Conflict.
+    /** The request is valid, but the shelter state does not allow it (no space): 409 Conflict. */
+    @ExceptionHandler(ShelterFullException.class)
     public ResponseEntity<ErrorResponse> handleShelterFull(ShelterFullException e) {
-        throw new UnsupportedOperationException("TODO 9a-4");
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ErrorResponse.of(HttpStatus.CONFLICT, e.getMessage()));
     }
 
-    // TODO(you) 9a-5: the safety net. Handle ANY other Exception -> 500 with the FIXED message "Internal server error".
-    //   Never put e.getMessage() in the response: it can show secrets (SQL, file paths) to the client.
-    //   Write the real exception in the log instead: log.error("Unexpected error", e);
-    //   After you finish, run ALL tests. Two tests in ErrorHandlingTest may turn red. Find out why and fix it.
+    /**
+     * Safety net for any other exception: 500 with a FIXED message.
+     * The real error goes to the log only, because e.getMessage() can show secrets (SQL, file paths).
+     */
+    @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleUnexpected(Exception e) {
-        throw new UnsupportedOperationException("TODO 9a-5");
+        log.error("Unexpected error", e);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(ErrorResponse.of(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error"));
+    }
+
+    /**
+     * Spring's own errors (bad JSON 400, unknown URL 404, wrong method 405, ...) already have the right status.
+     * The parent class handles them. Here we only change the body to our ErrorResponse shape.
+     * We use the standard reason text, not e.getMessage(), so no parser details reach the client.
+     */
+    @Override
+    protected ResponseEntity<Object> handleExceptionInternal(
+            Exception e, Object body, HttpHeaders headers, HttpStatusCode statusCode, WebRequest request) {
+        HttpStatus status = HttpStatus.valueOf(statusCode.value());
+        return new ResponseEntity<>(ErrorResponse.of(status, status.getReasonPhrase()), headers, statusCode);
     }
 }

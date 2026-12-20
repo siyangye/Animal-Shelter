@@ -6,6 +6,7 @@ import com.siyang.animalshelter.dto.AnimalResponse;
 import com.siyang.animalshelter.dto.CreateShelterRequest;
 import com.siyang.animalshelter.dto.ShelterResponse;
 import com.siyang.animalshelter.exception.AnimalNotFoundException;
+import com.siyang.animalshelter.exception.ShelterFullException;
 import com.siyang.animalshelter.exception.ShelterNotFoundException;
 import com.siyang.animalshelter.repository.AnimalRepository;
 import com.siyang.animalshelter.repository.ShelterRepository;
@@ -43,8 +44,10 @@ public class ShelterService {
     public AnimalResponse addAnimal(Long shelterId, Long animalId) {
         Shelter shelter = shelterRepository.findById(shelterId).orElseThrow(() -> new ShelterNotFoundException(shelterId));
         Animal animal = animalRepository.findById(animalId).orElseThrow(() -> new AnimalNotFoundException(animalId));
-        // TODO(you) 9a-6: business rule. If the shelter already has as many animals as its capacity,
-        //   throw new ShelterFullException(shelterId, shelter.getCapacity()) BEFORE adding the animal.
+        // Business rule: a full shelter cannot take one more animal. Check BEFORE adding.
+        if (shelter.getAnimals().size() >= shelter.getCapacity()) {
+            throw new ShelterFullException(shelterId, shelter.getCapacity());
+        }
         shelter.addAnimal(animal);
         return AnimalResponse.from(animal);
     }

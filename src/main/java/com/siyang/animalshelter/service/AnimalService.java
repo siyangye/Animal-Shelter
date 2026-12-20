@@ -8,6 +8,7 @@ import com.siyang.animalshelter.dto.AnimalResponse;
 import com.siyang.animalshelter.dto.CreateAnimalRequest;
 import com.siyang.animalshelter.dto.UpdateAnimalRequest;
 import com.siyang.animalshelter.exception.AnimalNotFoundException;
+import com.siyang.animalshelter.exception.UnknownSpeciesException;
 import com.siyang.animalshelter.repository.AnimalRepository;
 import org.springframework.stereotype.Service;
 
@@ -46,8 +47,8 @@ public class AnimalService {
             animal = new GuardDog(request.name(), request.age());
         }
         else{
-            // TODO(you) 9a-7: throw UnknownSpeciesException(species) instead (a clear exception the handler can answer with 400).
-            throw new IllegalArgumentException("Unknown species");
+            // throw UnknownSpeciesException(species) instead (a clear exception the handler can answer with 400).
+            throw new UnknownSpeciesException(species);
         }
         Animal saved = animalRepository.save(animal);
         return AnimalResponse.from(saved);

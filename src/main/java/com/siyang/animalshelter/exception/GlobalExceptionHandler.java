@@ -1,12 +1,20 @@
 package com.siyang.animalshelter.exception;
 
 import com.siyang.animalshelter.dto.ErrorResponse;
+import com.siyang.animalshelter.dto.ValidationErrorResponse;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -54,17 +62,33 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .body(ErrorResponse.of(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error"));
     }
 
-    // TODO(you) 9b-4: a request body that fails validation throws MethodArgumentNotValidException.
-    //   The parent class already has a method for it: override handleMethodArgumentNotValid(...) (look at its signature).
-    //   Return 400 with a ValidationErrorResponse (already written in dto/):
-    //     message = "Validation failed", fieldErrors = field name -> reason.
-    //   Get the errors from ex.getBindingResult().getFieldErrors().
-    //   Careful: one field can have 2 errors at once (for example blank AND too long). A Map cannot hold the same key twice.
-    //   Do not put ex.getMessage() in the body: it lists Java class names.
+    /**
+     * A request body failed validation: 400 with one reason per field.
+     * One field can have 2 errors (blank AND too long), so we join them: a Map cannot hold the same key twice.
+     */
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        Map<String, String> fieldErrors = e.getBindingResult().getFieldErrors().stream()
+                .collect(Collectors.toMap(
+                        FieldError::getField,
+                        error -> String.valueOf(error.getDefaultMessage()),
+                        (first, second) -> first + "; " + second,
+                        LinkedHashMap::new));
+        return ResponseEntity.badRequest().body(ValidationErrorResponse.of("Validation failed", fieldErrors));
+    }
 
-    // TODO(you) 9b-6: a failed @Validated check on a path variable throws ConstraintViolationException
-    //   (jakarta.validation). Add an @ExceptionHandler for it: 400 with an ErrorResponse.
-    //   Build the message from e.getConstraintViolations() (each one has getMessage()).
+    /**
+     * A rule on a simple parameter failed (for example @Positive on a path variable): 400, the client's mistake.
+     * The message is built from the rule messages only, not from e.getMessage() (it has Java method names).
+     */
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> handleConstraintViolation(ConstraintViolationException e) {
+        String message = e.getConstraintViolations().stream()
+                .map(ConstraintViolation::getMessage)
+                .collect(Collectors.joining("; "));
+        return ResponseEntity.badRequest().body(ErrorResponse.of(HttpStatus.BAD_REQUEST, message));
+    }
 
     /**
      * Spring's own errors (bad JSON 400, unknown URL 404, wrong method 405, ...) already have the right status.

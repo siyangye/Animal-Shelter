@@ -1,7 +1,10 @@
 package com.siyang.animalshelter.dto;
 
-/**
- * TODO(you) 9b-2: name -> not blank. capacity -> at least 1 (a shelter with room for 0 animals is useless).
- */
-public record CreateShelterRequest(String name, int capacity) {
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
+/** The JSON that the client sends to create a shelter. A shelter needs room for at least 1 animal. */
+public record CreateShelterRequest(
+        @NotBlank(message = "name must not be blank") String name,
+        @Min(value = 1) int capacity) {
 }

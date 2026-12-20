@@ -1,5 +1,6 @@
 package com.siyang.animalshelter.controller;
 
+import jakarta.validation.Valid;
 import com.siyang.animalshelter.dto.AnimalResponse;
 import com.siyang.animalshelter.dto.CreateShelterRequest;
 import com.siyang.animalshelter.dto.ShelterResponse;
@@ -19,10 +20,9 @@ public class ShelterController {
         this.shelterService = shelterService;
     }
 
-    // TODO(you) 9b-3: validate the body here too.
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ShelterResponse create(@RequestBody CreateShelterRequest request) {
+    public ShelterResponse create(@Valid @RequestBody CreateShelterRequest request) {
         return shelterService.create(request);
     }
 

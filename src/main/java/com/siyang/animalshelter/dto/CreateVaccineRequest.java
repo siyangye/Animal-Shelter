@@ -1,7 +1,7 @@
 package com.siyang.animalshelter.dto;
 
-/**
- * TODO(you) 9b-2: name -> not blank.
- */
-public record CreateVaccineRequest(String name) {
+import jakarta.validation.constraints.NotBlank;
+
+/** The JSON that the client sends to create a vaccine. */
+public record CreateVaccineRequest(@NotBlank(message = "name must not be blank") String name) {
 }

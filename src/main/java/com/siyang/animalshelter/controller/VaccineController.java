@@ -1,5 +1,6 @@
 package com.siyang.animalshelter.controller;
 
+import jakarta.validation.Valid;
 import com.siyang.animalshelter.dto.AnimalResponse;
 import com.siyang.animalshelter.dto.AnimalVaccineReport;
 import com.siyang.animalshelter.dto.CreateVaccineRequest;
@@ -20,10 +21,9 @@ public class VaccineController {
         this.vaccineService = vaccineService;
     }
 
-    // TODO(you) 9b-3: validate the body here too.
     @PostMapping("/vaccines")
     @ResponseStatus(HttpStatus.CREATED)
-    public VaccineResponse create(@RequestBody CreateVaccineRequest request) {
+    public VaccineResponse create(@Valid @RequestBody CreateVaccineRequest request) { //@Valid: 告诉 Spring:"在调用这个方法之前,先检查 request 对象上的验证注解 (@NotBlank、@Min 等)
         return vaccineService.create(request);
     }
 

@@ -1,10 +1,13 @@
 package com.siyang.animalshelter.controller;
 
+import jakarta.validation.Valid;
 import com.siyang.animalshelter.dto.AnimalResponse;
 import com.siyang.animalshelter.dto.CreateAnimalRequest;
 import com.siyang.animalshelter.dto.UpdateAnimalRequest;
 import com.siyang.animalshelter.service.AnimalService;
+import jakarta.validation.constraints.Positive;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,9 +21,7 @@ import java.util.List;
  *   @RequestBody                  把请求的 JSON 转成 Java 对象
  *   @ResponseStatus(HttpStatus.X) 指定成功时的状态码（默认 200）
  */
-// TODO(you) 9b-5: validate the PATH VARIABLE of findById. Two parts: (1) a rule on the parameter: id must be positive;
-//   (2) one annotation on this class, because @Valid alone does not check simple parameters (find out which one).
-//   After this, GET /api/animals/0 returns 500 until you do 9b-6. Find out why.
+@Validated // needed so Spring checks rules on simple parameters such as @PathVariable
 @RestController
 @RequestMapping("/api/animals")
 public class AnimalController {
@@ -39,27 +40,25 @@ public class AnimalController {
 
     /**
      * POST /api/animals -> 201 Created
-     * TODO(you) 9b-3: tell Spring to validate the body, so the annotations on the DTO are checked. (Put it before @RequestBody.)
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AnimalResponse create(@RequestBody CreateAnimalRequest request) {
+    public AnimalResponse create(@Valid @RequestBody CreateAnimalRequest request) {
         return animalService.create(request);
     }
 
     /** GET /api/animals/{id} -> 200 OK, or 404 if the id does not exist */
     @GetMapping("/{id}")
-    // get method无需制定 response status, by default return 200.
-    public AnimalResponse findById(@PathVariable Long id) {
+    // GET needs no @ResponseStatus: the default is 200.
+    public AnimalResponse findById(@PathVariable @Positive Long id) {
         return animalService.findById(id);
     }
 
     /**
      * PUT /api/animals/{id} -> 200 OK, or 404 if the id does not exist
-     * TODO(you) 9b-3: validate the body here too.
      */
     @PutMapping("/{id}")
-    public AnimalResponse update(@PathVariable Long id, @RequestBody UpdateAnimalRequest request) {
+    public AnimalResponse update(@PathVariable Long id, @Valid @RequestBody UpdateAnimalRequest request) {
         return animalService.update(id, request);
     }
 

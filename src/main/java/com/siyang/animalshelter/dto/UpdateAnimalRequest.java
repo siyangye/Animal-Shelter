@@ -1,9 +1,13 @@
 package com.siyang.animalshelter.dto;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 /**
- * The JSON that the client sends to change an animal. No species: a cat cannot become a dog.
- *
- * TODO(you) 9b-2: name -> not blank, at most 50 characters. age -> 0 or more. (Same rules as CreateAnimalRequest.)
- */
-public record UpdateAnimalRequest(String name, int age) {
+ *  The JSON that the client sends to change an animal. No species: a cat cannot become a dog. */
+public record UpdateAnimalRequest(
+        @NotBlank
+        @Size(max = 50) String name,
+        @Min(value = 0) int age) {
 }

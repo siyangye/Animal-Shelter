@@ -109,7 +109,7 @@ src/test/java/      测试
 - [x] **Spring Validation**：`@Valid` vs `@Validated`、`@NotBlank`、`@NotNull`、`@Size`、`@Min`、`BindingResult` / `ConstraintViolation`
 
 ## 阶段 ⑤ 测试（建议从阶段 ① 开始边写边测）
-- [ ] **JUnit 5 注解**：`@Test`、`@BeforeEach`、`@AfterEach`、`@BeforeAll`、`@AfterAll`、`@Disabled`、`@ExtendWith`
+- [x] **JUnit 5 注解**：`@Test`、`@BeforeEach`、`@AfterEach`、`@BeforeAll`、`@AfterAll`、`@Disabled`、`@ExtendWith`
 - [ ] **Service 层单元测试**：`@ExtendWith(MockitoExtension.class)`、`@Mock`、`@InjectMocks`，不启动 Spring context
 - [ ] **Controller 层测试**：`@WebMvcTest`、`MockMvc`、用 `@MockitoBean` mock Service（旧的 `@MockBean` 在 Boot 4 已删除）、断言 HTTP 状态码和响应体
 - [ ] **Mock vs Spy**；`doReturn()` vs `when().thenReturn()`

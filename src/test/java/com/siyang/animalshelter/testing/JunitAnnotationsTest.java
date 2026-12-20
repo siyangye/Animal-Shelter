@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.fail;
  *
  * Every lifecycle method writes a word into the static list "events".
  * The last method (afterAll) checks that the words came in the order that YOU predicted.
+ * prediction: all tests run, last one is skipped.
  */
 class JunitAnnotationsTest {
 
@@ -29,7 +30,11 @@ class JunitAnnotationsTest {
      * Count the tests carefully: one of them is disabled (see 10a-6).
      * Example of the form: List.of("beforeAll", "beforeEach", ...)
      */
-    static final List<String> EXPECTED = List.of();
+    static final List<String> EXPECTED = List.of( "beforeAll",
+            "beforeEach", "test", "afterEach",
+            "beforeEach", "test", "afterEach",
+            "beforeEach", "test", "afterEach",
+            "afterAll");
 
     /** A new Shelter for every test. */
     Shelter shelter;
@@ -39,22 +44,26 @@ class JunitAnnotationsTest {
 
     // TODO(you) 10a-1: add the annotation that runs this method ONCE, before the first test.
     //   Hint: JUnit calls it before it creates any test object. What must the method be?
+    @BeforeAll
     static void startAll() {
         events.add("beforeAll");
     }
 
     // TODO(you) 10a-2: add the annotation that runs this method before EACH test.
+    @BeforeEach
     void setUp() {
         events.add("beforeEach");
         shelter = new Shelter("Happy Paws", 2);
     }
 
     // TODO(you) 10a-3: add the annotation that runs this method after EACH test.
+    @AfterEach
     void tearDown() {
         events.add("afterEach");
     }
 
     // TODO(you) 10a-4: add the annotation that runs this method ONCE, after the last test.
+    @AfterAll
     static void finishAll() {
         events.add("afterAll");
         assertThat(events).containsExactlyElementsOf(EXPECTED);
@@ -84,9 +93,8 @@ class JunitAnnotationsTest {
         assertEquals(1, counter);
     }
 
-    // TODO(you) 10a-6: this test is broken on purpose and not fixed yet. Skip it with an annotation and give a reason.
-    //   Do not fix the body. After this, the test must show as "skipped", not as "failed".
     @Test
+    @Disabled("The feature does not exist yet")
     void notReadyYet() {
         events.add("test");
         fail("This feature does not exist yet");

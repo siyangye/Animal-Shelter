@@ -98,8 +98,8 @@ src/test/java/      测试
 - [x] **Bean lifecycle**：instantiation → DI → `BeanPostProcessor` → `@PostConstruct` → `@PreDestroy`，用日志打印每一步
 
 ## 阶段 ③ 配置
-- [ ] **`@Profile`**：dev 用 H2，另一个 profile 用 Docker 里的 PostgreSQL（`application-{env}.yml`、`spring.profiles.active`）
-- [ ] **`@ConfigurationProperties` vs `@Value`**：例如 `shelter.default-capacity`（原来写死的 100）、`shelter.waitlist-limit`
+- [x] **`@Profile`**：dev 用 H2，另一个 profile 用 Docker 里的 PostgreSQL（`application-{env}.yml`、`spring.profiles.active`）
+- [x] **`@ConfigurationProperties` vs `@Value`**：例如 `shelter.default-capacity`（原来写死的 100）、`shelter.waitlist-limit`
 - [ ] Connection pool：`spring.datasource.hikari.*`，把连接池调小，观察排队（可选）
 
 ## 阶段 ④ 错误处理与校验

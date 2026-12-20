@@ -46,6 +46,7 @@ public class AnimalService {
             animal = new GuardDog(request.name(), request.age());
         }
         else{
+            // TODO(you) 9a-7: throw UnknownSpeciesException(species) instead (a clear exception the handler can answer with 400).
             throw new IllegalArgumentException("Unknown species");
         }
         Animal saved = animalRepository.save(animal);

@@ -43,6 +43,8 @@ public class ShelterService {
     public AnimalResponse addAnimal(Long shelterId, Long animalId) {
         Shelter shelter = shelterRepository.findById(shelterId).orElseThrow(() -> new ShelterNotFoundException(shelterId));
         Animal animal = animalRepository.findById(animalId).orElseThrow(() -> new AnimalNotFoundException(animalId));
+        // TODO(you) 9a-6: business rule. If the shelter already has as many animals as its capacity,
+        //   throw new ShelterFullException(shelterId, shelter.getCapacity()) BEFORE adding the animal.
         shelter.addAnimal(animal);
         return AnimalResponse.from(animal);
     }

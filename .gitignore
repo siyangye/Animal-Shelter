@@ -33,3 +33,6 @@ target/
 HELP.md
 .mvn/wrapper/maven-wrapper.jar
 *.iml
+
+### Personal notes ###
+INTERVIEW_PRACTICE.md

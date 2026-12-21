@@ -43,9 +43,11 @@ import static org.mockito.Mockito.when;
 class MockVsSpyTest {
 
     // TODO(you) 10d-1: this must be a MOCK of AnimalNameFormatter. (Which annotation?)
+    @Mock
     AnimalNameFormatter mockFormatter;
 
     // TODO(you) 10d-2: this must be a SPY. A spy needs a real object to wrap, so the "= new ..." part is already written.
+    @Spy
     AnimalNameFormatter spyFormatter = new AnimalNameFormatter();
 
     @Mock
@@ -60,69 +62,84 @@ class MockVsSpyTest {
     @Test
     @DisplayName("a mock does NOT run the real format()")
     void mockReturnsDefaultsAndRunsNoRealCode() {
-        // Predict first: what does mockFormatter.format("kITTY") return?  "Kitty"? null? ""?
-        // Then: assert it, and verify that format("kITTY") was called once on the mock.
-        fail("TODO 10d-3");
+        // Prediction: null. A mock is hollow: the real format() does not run, and String defaults to null.
+        String result = mockFormatter.format("kITTY");
+
+        assertThat(result).isNull();                 // not "Kitty": no real code ran
+        verify(mockFormatter).format("kITTY");       // the call was still recorded, once
     }
 
     // 10d-4
     @Test
     @DisplayName("a spy DOES run the real format(), and still records the call")
     void spyRunsTheRealCode() {
-        // Predict first: what does spyFormatter.format("kITTY") return?
+        // Predict first: what does spyFormatter.format("kITTY") return? return "Kitty"
         // Then: assert it, and verify that format("kITTY") was called once on the spy.
-        fail("TODO 10d-4");
+        String result = spyFormatter.format("kITTY");
+        assertThat(result).isEqualTo("Kitty");
+        verify(spyFormatter).format("kITTY");
     }
 
     // 10d-5
     @Test
     @DisplayName("a spy can replace the answer for ONE input and keep the real code for the rest")
     void spyCanReplaceOneCase() {
-        // Given: doReturn("Fake").when(spyFormatter).format("kitty")
-        // Then:  format("kitty") is "Fake", but format("rEX") is still "Rex" (real code)
-        // Think: why doReturn(...).when(spy) here, and not when(spy.format(...)).thenReturn(...)? (10d-8 shows it.)
-        fail("TODO 10d-5");
+        // Prediction: "kitty" -> "Fake" (replaced), "rEX" -> "Rex" (the real code still runs)
+        doReturn("Fake").when(spyFormatter).format("kitty");
+
+        assertThat(spyFormatter.format("kitty")).isEqualTo("Fake");
+        assertThat(spyFormatter.format("rEX")).isEqualTo("Rex");
     }
 
     // 10d-6
     @Test
     @DisplayName("CertificateByConstructor with a spy formatter: the real formatting appears in the text")
     void certificateWithASpy() {
-        // Given: new CertificateByConstructor(spyFormatter, FIXED_CLOCK)
-        // When:  certificate("kITTY")
-        // Then:  "Adoption certificate: Kitty (2026-01-15)"  and the spy was asked to format "kITTY"
-        fail("TODO 10d-6");
+        // Prediction: the real format() runs inside the certificate, so the text has "Kitty"
+        CertificateByConstructor certificate = new CertificateByConstructor(spyFormatter, FIXED_CLOCK);
+
+        String text = certificate.certificate("kITTY");
+
+        assertThat(text).isEqualTo("Adoption certificate: Kitty (2026-01-15)");
+        verify(spyFormatter).format("kITTY");
     }
 
     // 10d-7
     @Test
     @DisplayName("CertificateByConstructor with a mock formatter: we control the formatted name")
     void certificateWithAMock() {
-        // Given: when(mockFormatter.format("kitty")).thenReturn("STUB")      new CertificateByConstructor(mockFormatter, FIXED_CLOCK)
-        // When:  certificate("kitty")
-        // Then:  "Adoption certificate: STUB (2026-01-15)"
-        // Think: when would you prefer the mock here, and when the spy of 10d-6?
-        fail("TODO 10d-7");
+        // Prediction: the mock answers "STUB", so the text has "STUB"
+        when(mockFormatter.format("kitty")).thenReturn("STUB");
+        CertificateByConstructor certificate = new CertificateByConstructor(mockFormatter, FIXED_CLOCK);
+
+        String text = certificate.certificate("kitty");
+
+        assertThat(text).isEqualTo("Adoption certificate: STUB (2026-01-15)");
     }
 
     // 10d-8
     @Test
     @DisplayName("when(spy.x()).thenReturn() runs the REAL x() while you stub; doReturn().when(spy) does not")
     void whenCallsTheRealMethodOnASpy() {
-        // Given: List<String> list = spy(new ArrayList<>());     (an EMPTY real list wrapped in a spy)
-        // Part 1: assertThrows(IndexOutOfBoundsException.class, () -> when(list.get(0)).thenReturn("x"));
-        //         Predict first: why does the exception happen while you are only "setting up"?
-        // Part 2: doReturn("x").when(list).get(0);   then assert list.get(0) is "x"   (the list is still empty!)
-        fail("TODO 10d-8");
+        List<String> list = spy(new ArrayList<>());   // an EMPTY real list inside a spy
+
+        // Part 1: when(list.get(0)) first RUNS the real get(0) on the empty list -> it throws while we only "set up"
+        assertThrows(IndexOutOfBoundsException.class, () -> when(list.get(0)).thenReturn("x"));
+
+        // Part 2: doReturn(...).when(list).get(0) does NOT run the real get(0), so there is no exception
+        doReturn("x").when(list).get(0);
+        assertThat(list.get(0)).isEqualTo("x");
+        assertThat(list).isEmpty();                    // the list is still empty: only the answer was replaced
     }
 
     // 10d-9
     @Test
     @DisplayName("a void method needs doThrow().when(mock).x(): when(mock.x()) does not compile")
     void doThrowForAVoidMethod() {
-        // Background: AnimalRepository.deleteById(id) returns void. Try writing  when(animalRepository.deleteById(1L))...  and read the compile error.
-        // Given: existsById(1L) returns true; deleteById(1L) THROWS new IllegalStateException("db down")  (use doThrow)
-        // When/Then: assertThrows(IllegalStateException.class, () -> animalService.delete(1L))
-        fail("TODO 10d-9");
+        // when(animalRepository.deleteById(1L)) does not compile: when() needs a value, and a void method has none.
+        when(animalRepository.existsById(1L)).thenReturn(true);
+        doThrow(new IllegalStateException("db down")).when(animalRepository).deleteById(1L);
+
+        assertThrows(IllegalStateException.class, () -> animalService.delete(1L));
     }
 }

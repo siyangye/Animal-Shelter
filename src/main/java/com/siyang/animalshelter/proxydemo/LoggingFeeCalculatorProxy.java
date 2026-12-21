@@ -23,13 +23,27 @@ public class LoggingFeeCalculatorProxy implements FeeCalculator {
 
     @Override
     public int feeFor(String species, int age) {
-        // TODO(you) 11a-1: log, delegate to target, log, return. On RuntimeException: log "failed feeFor" and rethrow.
-        throw new UnsupportedOperationException("TODO 11a-1");
+        log.add("before feeFor");
+        try {
+            int result = target.feeFor(species, age);
+            log.add("after feeFor");
+            return result;
+        } catch (RuntimeException e) {
+            log.add("failed feeFor");
+            throw e;   // the SAME exception: the caller must not see a difference
+        }
     }
 
     @Override
     public int totalFor(List<String> species, int age) {
-        // TODO(you) 11a-1: the same, with the word "totalFor".
-        throw new UnsupportedOperationException("TODO 11a-1");
+        log.add("before totalFor");
+        try {
+            int result = target.totalFor(species, age);
+            log.add("after totalFor");
+            return result;
+        } catch (RuntimeException e) {
+            log.add("failed totalFor");
+            throw e;   // the SAME exception: the caller must not see a difference
+        }
     }
 }

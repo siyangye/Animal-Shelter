@@ -91,9 +91,8 @@ class ProxyPatternTest {
         proxy.totalFor(List.of("Cat", "Dog"), 2);
 
         // totalFor() calls this.feeFor() twice. Look at RealFeeCalculator.totalFor.
-        // TODO(you) 11a-6: PREDICT the log before you run. How many "before feeFor" lines are there: 0, 1 or 2?
-        //   Fill in the expected list. Words: "before totalFor", "after totalFor", "before feeFor", "after feeFor".
-        List<String> expected = List.of();
+        // Prediction: 0 "before feeFor" lines. this.feeFor() is called on the REAL object, so it skips the proxy.
+        List<String> expected = List.of("before totalFor", "after totalFor");
 
         assertThat(log).containsExactlyElementsOf(expected);
     }

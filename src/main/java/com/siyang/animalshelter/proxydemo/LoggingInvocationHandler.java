@@ -24,12 +24,16 @@ public class LoggingInvocationHandler implements InvocationHandler {
 
     @Override
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-        // TODO(you) 11a-2:
-        //   1. log "before <name>"
-        //   2. call the real method:  method.invoke(target, args)    <- this is reflection
-        //   3. log "after <name>" and return the result
-        //   4. If the real method throws, reflection WRAPS the exception in InvocationTargetException.
-        //      Catch it, log "failed <name>", and throw e.getCause() so the caller sees the ORIGINAL exception.
-        throw new UnsupportedOperationException("TODO 11a-2");
+        String name = method.getName();
+        log.add("before " + name);
+        try {
+            Object result = method.invoke(target, args);   // reflection: call the same method on the real object
+            log.add("after " + name);
+            return result;
+        } catch (InvocationTargetException e) {
+            // Reflection wraps the real exception. Unwrap it, so the caller sees the ORIGINAL exception.
+            log.add("failed " + name);
+            throw e.getCause();
+        }
     }
 }

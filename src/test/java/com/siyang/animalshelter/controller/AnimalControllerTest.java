@@ -18,7 +18,6 @@ import java.util.List;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
@@ -28,6 +27,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -48,15 +48,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * YOU write the tests. Replace each fail(...) line. All imports are ready.
  * Later I will break AnimalController and GlobalExceptionHandler on purpose. Your tests must go red for every break.
  */
-// TODO(you) 10c-1: start only the web layer, for ONE controller: AnimalController.class
+@WebMvcTest(AnimalController.class)
 class AnimalControllerTest {
 
     /** Sends fake HTTP requests. No real server, no port. */
     @Autowired
     MockMvc mockMvc;
 
-    // TODO(you) 10c-2: replace the real AnimalService with a Mockito mock that lives inside the Spring context.
-    //   (Boot 4 name: MockitoBean. The old name MockBean was removed.)
+    /** A Mockito mock that lives inside the Spring context. It replaces the real service. */
+    @MockitoBean
     AnimalService animalService;
 
     /** A ready-made response you can use in your Given parts. */
@@ -66,119 +66,151 @@ class AnimalControllerTest {
     @Test
     @DisplayName("GET /api/animals returns a JSON array")
     void findAll() throws Exception {
-        // Given: the mock service returns two AnimalResponse objects (KITTY and one more)
-        // When:  GET /api/animals
-        // Then:  status 200, the JSON array has 2 items ($.length()), and the fields of both items are right
-        fail("TODO 10c-3");
+        when(animalService.findAll()).thenReturn(List.of(KITTY, new AnimalResponse(2L, "Dog", "Rex", 3, "woof")));
+
+        mockMvc.perform(get("/api/animals"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].name").value("Kitty"))
+                .andExpect(jsonPath("$[0].species").value("Cat"))
+                .andExpect(jsonPath("$[1].name").value("Rex"))
+                .andExpect(jsonPath("$[1].sound").value("woof"));
     }
 
     // 10c-4
     @Test
     @DisplayName("GET /api/animals/1 returns 200 and the animal as JSON")
     void findByIdReturns200() throws Exception {
-        // Given: animalService.findById(1L) returns KITTY
-        // When:  GET /api/animals/1
-        // Then:  status 200; $.id, $.species, $.name, $.age, $.sound are right
-        fail("TODO 10c-4");
+        when(animalService.findById(1L)).thenReturn(KITTY);
+
+        mockMvc.perform(get("/api/animals/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.species").value("Cat"))
+                .andExpect(jsonPath("$.name").value("Kitty"))
+                .andExpect(jsonPath("$.age").value(2))
+                .andExpect(jsonPath("$.sound").value("meow"));
     }
 
     // 10c-5
     @Test
     @DisplayName("a missing animal becomes 404 with the error JSON")
     void findByIdReturns404() throws Exception {
-        // Given: animalService.findById(99L) THROWS new AnimalNotFoundException(99L)   (thenThrow)
-        // When:  GET /api/animals/99
-        // Then:  status 404; $.status is 404; $.message is "No animal with id 99"
-        // Think: the service is a mock. Who turns the exception into JSON? Is that class in this test?
-        fail("TODO 10c-5");
+        when(animalService.findById(99L)).thenThrow(new AnimalNotFoundException(99L));
+
+        // The service is a mock, but GlobalExceptionHandler is real: @WebMvcTest loads it.
+        mockMvc.perform(get("/api/animals/99"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.message").value("No animal with id 99"));
     }
 
     // 10c-6
     @Test
     @DisplayName("POST a valid animal returns 201 and calls the service with the right request")
     void createReturns201() throws Exception {
-        // Given: animalService.create(any()) returns KITTY
-        // When:  POST /api/animals  with JSON {"species":"Cat","name":"Luna","age":1}  (contentType JSON)
-        // Then:  status 201 and $.name is "Kitty" (the mock's answer)
-        //        AND verify the service got exactly: new CreateAnimalRequest("Cat", "Luna", 1)
-        //        (this proves that Jackson turned the JSON into the right Java object)
-        fail("TODO 10c-6");
+        when(animalService.create(any())).thenReturn(KITTY);
+
+        mockMvc.perform(post("/api/animals").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"species\":\"Cat\",\"name\":\"Luna\",\"age\":1}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.name").value("Kitty"));
+
+        // Jackson turned the JSON into the right Java object (records have equals)
+        verify(animalService).create(new CreateAnimalRequest("Cat", "Luna", 1));
     }
 
     // 10c-7
     @Test
     @DisplayName("an invalid body returns 400 and the service is never called")
     void createRejectsInvalidBody() throws Exception {
-        // When:  POST /api/animals with JSON {"species":"Cat","name":"","age":-1}
-        // Then:  status 400; $.fieldErrors.name and $.fieldErrors.age exist
-        //        AND verifyNoInteractions(animalService)   <- the request was stopped at the door
-        fail("TODO 10c-7");
+        mockMvc.perform(post("/api/animals").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"species\":\"Cat\",\"name\":\"\",\"age\":-1}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.name").exists())
+                .andExpect(jsonPath("$.fieldErrors.age").exists());
+
+        verifyNoInteractions(animalService);
     }
 
     // 10c-8
     @Test
     @DisplayName("JSON that is not JSON returns 400 and the service is never called")
     void createRejectsBrokenJson() throws Exception {
-        // When:  POST /api/animals with the content  {not json
-        // Then:  status 400 and verifyNoInteractions(animalService)
-        fail("TODO 10c-8");
+        mockMvc.perform(post("/api/animals").contentType(MediaType.APPLICATION_JSON)
+                        .content("{not json"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(animalService);
     }
 
     // 10c-9
     @Test
     @DisplayName("an UnknownSpeciesException from the service becomes 400")
     void createUnknownSpecies() throws Exception {
-        // Given: animalService.create(any()) throws new UnknownSpeciesException("Dragon")
-        // When:  POST a valid-looking body with species "Dragon"
-        // Then:  status 400 and $.message contains "Dragon"
-        fail("TODO 10c-9");
+        when(animalService.create(any())).thenThrow(new UnknownSpeciesException("Dragon"));
+
+        mockMvc.perform(post("/api/animals").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"species\":\"Dragon\",\"name\":\"Smaug\",\"age\":100}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(containsString("Dragon")));
     }
 
     // 10c-10
     @Test
     @DisplayName("GET /api/animals/0 returns 400 and the service is never called")
     void pathVariableMustBePositive() throws Exception {
-        // When:  GET /api/animals/0
-        // Then:  status 400 and verifyNoInteractions(animalService)
-        fail("TODO 10c-10");
+        mockMvc.perform(get("/api/animals/0"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(animalService);
     }
 
     // 10c-11
     @Test
     @DisplayName("PUT sends the id and the body to the service")
     void updateReturns200() throws Exception {
-        // Given: animalService.update(eq(1L), any()) returns KITTY      (when you use any(), ALL arguments need a matcher: eq(1L) is one)
-        // When:  PUT /api/animals/1 with {"name":"New","age":6}
-        // Then:  status 200 AND verify update(1L, new UpdateAnimalRequest("New", 6))
-        fail("TODO 10c-11");
+        when(animalService.update(eq(1L), any())).thenReturn(KITTY);
+
+        mockMvc.perform(put("/api/animals/1").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"New\",\"age\":6}"))
+                .andExpect(status().isOk());
+
+        verify(animalService).update(1L, new UpdateAnimalRequest("New", 6));
     }
 
     // 10c-12
     @Test
     @DisplayName("DELETE returns 204 with no body and calls the service")
     void deleteReturns204() throws Exception {
-        // When:  DELETE /api/animals/1
-        // Then:  status 204 AND verify(animalService).delete(1L)
-        fail("TODO 10c-12");
+        mockMvc.perform(delete("/api/animals/1"))
+                .andExpect(status().isNoContent())
+                .andExpect(content().string(""));
+
+        verify(animalService).delete(1L);
     }
 
     // 10c-13
     @Test
     @DisplayName("an unexpected exception becomes 500 and the secret is NOT in the response")
     void unexpectedErrorIsHidden() throws Exception {
-        // Given: animalService.findById(1L) throws new RuntimeException("secret detail: password=hunter2")
-        // When:  GET /api/animals/1
-        // Then:  status 500; $.message is "Internal server error"; and the response body does not contain "hunter2"
-        //        (for the last check: .andExpect(content().string(not(containsString("hunter2")))) - add the import you need)
-        fail("TODO 10c-13");
+        when(animalService.findById(1L)).thenThrow(new RuntimeException("secret detail: password=hunter2"));
+
+        mockMvc.perform(get("/api/animals/1"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.message").value("Internal server error"))
+                .andExpect(content().string(not(containsString("hunter2"))));
     }
 
     // 10c-14
     @Test
     @DisplayName("PUT with an invalid body returns 400 and the service is never called")
     void updateRejectsInvalidBody() throws Exception {
-        // When:  PUT /api/animals/1 with {"name":"","age":6}
-        // Then:  status 400, $.fieldErrors.name exists, and verifyNoInteractions(animalService)
-        fail("TODO 10c-14");
+        mockMvc.perform(put("/api/animals/1").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"\",\"age\":6}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.name").exists());
+
+        verifyNoInteractions(animalService);
     }
 }

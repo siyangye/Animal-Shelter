@@ -27,10 +27,8 @@ import java.util.Arrays;
  * measured and logged, and the service code does not change at all.
  * (All imports you need are already here.)
  */
-// TODO(you) 11b-1: two annotations on this class. One says "this is an aspect" (AspectJ). The other makes Spring create it as a bean.
-//   Think: what happens if you forget the second one?
-
-
+@Aspect      // AspectJ: this class holds advice
+@Component   // Spring: create it as a bean. Without it, Spring never sees the aspect and nothing is intercepted.
 public class TimingAspect {
 
     private final MethodTimingRecorder recorder;
@@ -39,32 +37,34 @@ public class TimingAspect {
         this.recorder = recorder;
     }
 
-    // TODO(you) 11b-2: make this a named POINTCUT: all public methods of all classes in com.siyang.animalshelter.service
-    //   (and in sub-packages). Annotation: @Pointcut("execution(...)").
-    //   Form: execution(<modifier> <return type> <package>..<class>.<method>(<args>))   .. means "any sub-package / any arguments"
-    //   Hint:  public methods, any return type (*), package com.siyang.animalshelter.service.. , any class and method (*), any arguments (..)
+    /** WHERE the advice runs: every public method of every class in the service package (and its sub-packages). */
+    @Pointcut("execution(public * com.siyang.animalshelter.service..*.*(..))")
     public void serviceMethods() {
         // The body stays empty. The method is only a NAME for the expression.
     }
 
-    // TODO(you) 11b-3: an @Around advice on serviceMethods(). It receives a ProceedingJoinPoint.
-    //   1. take the start time: System.nanoTime()
-    //   2. call pjp.proceed()      <- this runs the REAL service method. If you forget it, the service never runs!
-    //   3. return what proceed() returned. Do NOT catch exceptions: they must reach the caller unchanged.
-    //   4. in a finally block: recorder.recordTiming(nameOf(pjp), System.nanoTime() - start)   (so a failed call is timed too)
+    /** Times every service call. The real method runs inside proceed(); exceptions are NOT caught. */
+    @Around("serviceMethods()")
     public Object time(ProceedingJoinPoint pjp) throws Throwable {
-        throw new UnsupportedOperationException("TODO 11b-3");
+        long start = System.nanoTime();
+        try {
+            return pjp.proceed();   // runs the REAL service method
+        } finally {
+            // finally: a failed call is timed too
+            recorder.recordTiming(nameOf(pjp), System.nanoTime() - start);
+        }
     }
 
-    // TODO(you) 11b-4: an @AfterThrowing advice on serviceMethods(): it runs only when the service method threw an exception.
-    //   The annotation needs  throwing = "e"  so that Spring puts the exception into the parameter named e.
-    //   Record: recorder.recordFailure(nameOf(jp), e.getClass().getSimpleName())
+    /** Runs only when a service method threw an exception. It does not catch it: the caller still gets it. */
+    @AfterThrowing(pointcut = "serviceMethods()", throwing = "e")
     public void failed(JoinPoint jp, Throwable e) {
+        recorder.recordFailure(nameOf(jp), e.getClass().getSimpleName());
     }
 
-    // TODO(you) 11b-5: a @Before advice on serviceMethods(): it runs before the service method.
-    //   Record: recorder.recordCall(nameOf(jp) + Arrays.toString(jp.getArgs()))      for example  "AnimalService.findById[5]"
+    /** Runs before each service method. It only watches: it cannot stop the call or change the result. */
+    @Before("serviceMethods()")
     public void called(JoinPoint jp) {
+        recorder.recordCall(nameOf(jp) + Arrays.toString(jp.getArgs()));
     }
 
     /** "AnimalService.findById": the class name and the method name of the call. Ready for you. */

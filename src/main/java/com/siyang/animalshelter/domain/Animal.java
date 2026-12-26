@@ -18,6 +18,7 @@ public abstract class Animal {
 
     private String name;   // not final: JPA creates an empty object first, then fills the fields
     private int age;
+    private boolean adopted;   // false until an adoption is approved (step 11c)
 
     // Many animals belong to one shelter. This is the owning side: the foreign key is in the animals table.
     @ManyToOne(fetch = FetchType.LAZY)   // load the shelter only when someone uses it
@@ -52,6 +53,14 @@ public abstract class Animal {
     public void update(String name, int age) {
         this.name = name;
         this.age = age;
+    }
+
+    public boolean isAdopted() {
+        return adopted;
+    }
+
+    public void markAdopted() {
+        this.adopted = true;
     }
 
     public Shelter getShelter() {

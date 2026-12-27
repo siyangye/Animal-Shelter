@@ -1,0 +1,8 @@
+# One Kafka broker for local study, in KRaft mode (no ZooKeeper).
+# Start: docker compose up -d      Stop: docker compose down
+services:
+  kafka:
+    image: apache/kafka:4.1.0
+    container_name: shelter-kafka
+    ports:
+      - "9092:9092"
